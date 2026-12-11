@@ -15,12 +15,29 @@
   const audioPill = document.getElementById('audioPill');
   const audioToggle = document.getElementById('audioToggle');
   const audioLabel = document.getElementById('audioLabel');
+  const watchFilmBtn = document.getElementById('watchFilmBtn');
+  const watchFilmIcon = document.getElementById('watchFilmIcon');
+  const watchFilmLabel = document.getElementById('watchFilmLabel');
+  const filmProgressFill = document.getElementById('filmProgressFill');
+  const cursorAura = document.getElementById('cursorAura');
   const chapterRail = document.getElementById('chapterRail');
 
   const promiseBtn = document.getElementById('promiseBtn');
   const promiseBtnText = document.getElementById('promiseBtnText');
   const postscript = document.getElementById('postscript');
   const replayTop = document.getElementById('replayTop');
+
+  const lanternBtn = document.getElementById('lanternBtn');
+  const lanternBtnText = document.getElementById('lanternBtnText');
+  const chitCards = Array.from(document.querySelectorAll('.chit-card'));
+  const chitModal = document.getElementById('chitModal');
+  const chitModalBackdrop = document.getElementById('chitModalBackdrop');
+  const chitModalClose = document.getElementById('chitModalClose');
+  const chitModalImg = document.getElementById('chitModalImg');
+  const chitModalTitle = document.getElementById('chitModalTitle');
+  const chitModalNote = document.getElementById('chitModalNote');
+  const chitPrev = document.getElementById('chitPrev');
+  const chitNext = document.getElementById('chitNext');
 
   let storyStarted = false;
   let audioPlaying = false;
@@ -268,6 +285,7 @@
   const motes = [];
   const petals = [];
   const burstParticles = [];
+  const floatingLanterns = [];
 
   const MOTE_COUNT = Math.min(55, Math.floor(W / 24));
   const PETAL_COUNT = Math.min(16, Math.max(8, Math.floor(W / 110)));
@@ -335,6 +353,60 @@
     ctx.restore();
   }
 
+  function spawnLanterns(count = 7) {
+    for (let i = 0; i < count; i++) {
+      floatingLanterns.push({
+        x: W * (0.14 + Math.random() * 0.72),
+        y: H + 30 + Math.random() * 140,
+        w: 18 + Math.random() * 14,
+        h: 24 + Math.random() * 18,
+        vy: 0.45 + Math.random() * 0.55,
+        sway: Math.random() * Math.PI * 2,
+        swaySpeed: 0.012 + Math.random() * 0.01,
+        alpha: 0.85 + Math.random() * 0.15,
+      });
+    }
+  }
+
+  function drawLantern(l, t) {
+    const flicker = 0.88 + 0.12 * Math.sin(t * 0.008 + l.sway);
+    ctx.save();
+    ctx.translate(l.x, l.y);
+    ctx.globalAlpha = l.alpha;
+
+    // Soft golden aura
+    const aura = ctx.createRadialGradient(0, 0, 2, 0, 0, l.w * 2.4);
+    aura.addColorStop(0, `rgba(255, 214, 130, ${0.42 * flicker})`);
+    aura.addColorStop(1, 'rgba(255, 190, 90, 0)');
+    ctx.fillStyle = aura;
+    ctx.beginPath();
+    ctx.arc(0, 0, l.w * 2.4, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Glowing paper lantern body
+    const bodyGrad = ctx.createLinearGradient(0, -l.h / 2, 0, l.h / 2);
+    bodyGrad.addColorStop(0, 'rgba(255, 240, 200, 0.92)');
+    bodyGrad.addColorStop(0.65, 'rgba(246, 194, 98, 0.92)');
+    bodyGrad.addColorStop(1, 'rgba(220, 132, 48, 0.85)');
+
+    ctx.fillStyle = bodyGrad;
+    ctx.beginPath();
+    ctx.moveTo(-l.w * 0.45, -l.h * 0.5);
+    ctx.lineTo(l.w * 0.45, -l.h * 0.5);
+    ctx.lineTo(l.w * 0.34, l.h * 0.5);
+    ctx.lineTo(-l.w * 0.34, l.h * 0.5);
+    ctx.closePath();
+    ctx.fill();
+
+    // Warm flame dot at base
+    ctx.fillStyle = `rgba(255, 248, 220, ${flicker})`;
+    ctx.beginPath();
+    ctx.arc(0, l.h * 0.32, l.w * 0.13, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
   function renderAtmosphere(t) {
     ctx.clearRect(0, 0, W, H);
     scrollVelocity *= 0.9;
@@ -398,13 +470,78 @@
       }
     }
 
+    // Floating Awara Kale lanterns
+    for (let i = floatingLanterns.length - 1; i >= 0; i--) {
+      const l = floatingLanterns[i];
+      l.sway += l.swaySpeed;
+      l.x += Math.sin(l.sway) * 0.42;
+      l.y -= l.vy;
+      if (l.y < H * 0.16) {
+        l.alpha -= 0.006;
+      }
+      if (l.alpha <= 0 || l.y < -80) {
+        floatingLanterns.splice(i, 1);
+        continue;
+      }
+      drawLantern(l, t);
+    }
+
     requestAnimationFrame(renderAtmosphere);
   }
   requestAnimationFrame(renderAtmosphere);
 
   /* ========================================================================
-     5. SCROLL REVEALS, THEME TRANSITIONS, PARALLAX & CHAPTER RAIL
+     5. CINEMATIC TYPOGRAPHY, RACK FOCUS, PINNED STAGES, SMOOTH CAMERA & FILM MODE
      ======================================================================== */
+
+  // Split chapter titles & poetic leads into staggered movie-credit words
+  function prepareCinemaTypography() {
+    const targets = document.querySelectorAll('.chapter-title, .poetic-lead');
+    targets.forEach((el) => {
+      let wordIdx = 0;
+      function wrapNodes(node) {
+        if (node.nodeType === Node.TEXT_NODE) {
+          const parts = node.textContent.split(/(\s+)/);
+          const frag = document.createDocumentFragment();
+          parts.forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              frag.appendChild(document.createTextNode(part));
+            } else {
+              const span = document.createElement('span');
+              span.className = 'cine-word';
+              span.style.setProperty('--word-delay', `${wordIdx * 75}ms`);
+              span.textContent = part;
+              wordIdx++;
+              frag.appendChild(span);
+            }
+          });
+          node.parentNode.replaceChild(frag, node);
+        } else if (node.nodeType === Node.ELEMENT_NODE && node.tagName !== 'BR') {
+          Array.from(node.childNodes).forEach(wrapNodes);
+        }
+      }
+      Array.from(el.childNodes).forEach(wrapNodes);
+    });
+  }
+  prepareCinemaTypography();
+
+  // Warm Lantern Cursor Aura
+  let auraX = window.innerWidth / 2;
+  let auraY = window.innerHeight / 2;
+  let targetAuraX = auraX;
+  let targetAuraY = auraY;
+
+  window.addEventListener(
+    'pointermove',
+    (e) => {
+      targetAuraX = e.clientX;
+      targetAuraY = e.clientY;
+    },
+    { passive: true }
+  );
+
+  // Reveal Observer
   const revealEls = document.querySelectorAll('.reveal');
   const revealObserver = new IntersectionObserver(
     (entries) => {
@@ -415,16 +552,16 @@
         }
       });
     },
-    { threshold: 0.14, rootMargin: '0px 0px -40px 0px' }
+    { threshold: 0.14, rootMargin: '0px 0px -36px 0px' }
   );
   revealEls.forEach((el) => revealObserver.observe(el));
 
-  // Background color mood shifting by section theme
+  // Background color & dynamic film color-grading wash shifting by section theme
   const themeColors = {
-    midnight: '#080a10',
-    dusk: '#130e10',
-    warm: '#120f0c',
-    awarakale: '#090d17',
+    midnight: { bg: '#080a10', grade: 'rgba(62, 88, 160, 0.16)' },
+    dusk: { bg: '#130e10', grade: 'rgba(218, 134, 62, 0.2)' },
+    warm: { bg: '#120f0c', grade: 'rgba(214, 152, 92, 0.17)' },
+    awarakale: { bg: '#090d17', grade: 'rgba(232, 184, 96, 0.2)' },
   };
 
   const themedSections = document.querySelectorAll('[data-theme]');
@@ -436,7 +573,8 @@
         if (entry.isIntersecting) {
           const theme = entry.target.getAttribute('data-theme');
           if (theme && themeColors[theme]) {
-            document.documentElement.style.setProperty('--bg-current', themeColors[theme]);
+            document.documentElement.style.setProperty('--bg-current', themeColors[theme].bg);
+            document.documentElement.style.setProperty('--grade-color', themeColors[theme].grade);
           }
           const id = entry.target.getAttribute('id');
           if (id) {
@@ -447,27 +585,195 @@
         }
       });
     },
-    { threshold: 0.35 }
+    { threshold: 0.28 }
   );
   themedSections.forEach((sec) => sectionObserver.observe(sec));
 
-  // Subtle GPU parallax on scroll
+  // Pinned "Movie Subtitle" Stages & GPU Parallax & Top Film Progress Bar
   const parallaxEls = document.querySelectorAll('[data-parallax]');
-  let parallaxTicking = false;
+  const pinnedStages = Array.from(document.querySelectorAll('.pinned-stage')).map((stage) => ({
+    el: stage,
+    bgImg: stage.querySelector('.pinned-bg img'),
+    beats: Array.from(stage.querySelectorAll('.subtitle-beat')),
+  }));
 
-  function updateParallax() {
+  function updateScrollChoreography() {
     const vh = window.innerHeight;
+    const scrollTop = window.scrollY;
+    const docMax = Math.max(1, document.documentElement.scrollHeight - vh);
+
+    // 1. Top golden film progress bar
+    if (filmProgressFill) {
+      const pct = Math.max(0, Math.min(100, (scrollTop / docMax) * 100));
+      filmProgressFill.style.width = `${pct.toFixed(2)}%`;
+    }
+
+    // 2. Subtle GPU parallax on editorial cards
     parallaxEls.forEach((el) => {
       const speed = parseFloat(el.dataset.parallax || '0');
       const rect = el.getBoundingClientRect();
-      if (rect.bottom > -120 && rect.top < vh + 120) {
+      if (rect.bottom > -140 && rect.top < vh + 140) {
         const centerOffset = rect.top + rect.height / 2 - vh / 2;
         const shift = centerOffset * speed;
         el.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
       }
     });
-    parallaxTicking = false;
+
+    // 3. Pinned Cinema Subtitle Stages (scroll-scrubbed crossfades + Ken Burns zoom)
+    pinnedStages.forEach(({ el, bgImg, beats }) => {
+      const rect = el.getBoundingClientRect();
+      const scrollable = Math.max(1, rect.height - vh);
+      if (rect.bottom < -vh || rect.top > vh * 1.5) return;
+
+      const progress = Math.max(0, Math.min(1, -rect.top / scrollable));
+
+      if (bgImg) {
+        const scale = 1.01 + progress * 0.11;
+        bgImg.style.transform = `scale(${scale.toFixed(4)})`;
+      }
+
+      if (beats.length) {
+        const idx = Math.min(beats.length - 1, Math.floor(progress * beats.length));
+        beats.forEach((b, i) => {
+          b.classList.toggle('is-active', i === idx);
+        });
+      }
+    });
   }
+
+  // Weightless Inertial Smooth-Scroll Camera + "Watch Film" Auto-Play Engine
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
+
+  let smoothScrollTarget = window.scrollY;
+  let smoothScrollCurrent = window.scrollY;
+  let isSmoothAnimating = false;
+  let watchFilmActive = false;
+
+  function setWatchFilmState(active) {
+    watchFilmActive = active;
+    body.classList.toggle('cinema-mode', active);
+    if (watchFilmBtn) watchFilmBtn.classList.toggle('active', active);
+    if (watchFilmIcon) watchFilmIcon.textContent = active ? '❚❚' : '▸';
+    if (watchFilmLabel) watchFilmLabel.textContent = active ? 'Pause Film' : 'Watch Film';
+
+    if (active) {
+      smoothScrollCurrent = window.scrollY;
+      smoothScrollTarget = window.scrollY;
+      if (!audioPlaying) startSoundtrack();
+    }
+  }
+
+  if (watchFilmBtn) {
+    watchFilmBtn.addEventListener('click', () => {
+      setWatchFilmState(!watchFilmActive);
+    });
+  }
+
+  // Smooth anchor scrolling for Chapter Rail dots
+  railDots.forEach((dot) => {
+    dot.addEventListener('click', (e) => {
+      const targetId = dot.dataset.target;
+      const targetEl = targetId ? document.getElementById(targetId) : null;
+      if (targetEl) {
+        e.preventDefault();
+        if (watchFilmActive) setWatchFilmState(false);
+        const destY = targetEl.getBoundingClientRect().top + window.scrollY;
+        smoothScrollTarget = destY;
+        if (!hasFinePointer || prefersReducedMotion) {
+          window.scrollTo({ top: destY, behavior: 'smooth' });
+        } else {
+          isSmoothAnimating = true;
+        }
+      }
+    });
+  });
+
+  // Desktop inertial wheel glide
+  if (hasFinePointer && !prefersReducedMotion) {
+    window.addEventListener(
+      'wheel',
+      (e) => {
+        if (!storyStarted) return;
+        if (chitModal && chitModal.classList.contains('open')) return;
+        if (e.ctrlKey) return; // allow browser pinch-zoom
+
+        e.preventDefault();
+        if (watchFilmActive) setWatchFilmState(false);
+
+        if (!isSmoothAnimating) {
+          smoothScrollCurrent = window.scrollY;
+          smoothScrollTarget = window.scrollY;
+        }
+
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const delta = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
+        smoothScrollTarget = Math.max(0, Math.min(maxScroll, smoothScrollTarget + delta * 0.92));
+        isSmoothAnimating = true;
+      },
+      { passive: false }
+    );
+  }
+
+  // Pause Watch Film mode if user touches screen or presses navigation keys
+  window.addEventListener(
+    'touchstart',
+    () => {
+      if (watchFilmActive) setWatchFilmState(false);
+    },
+    { passive: true }
+  );
+
+  window.addEventListener('keydown', (e) => {
+    if (
+      watchFilmActive &&
+      ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Space', 'Home', 'End'].includes(e.code)
+    ) {
+      setWatchFilmState(false);
+    }
+  });
+
+  // Master 60fps Cinema Loop (Smooth Camera + Watch Film Auto-Glide + Cursor Aura)
+  function runCinemaLoop() {
+    // 1. Update cursor lantern glow
+    if (cursorAura) {
+      auraX += (targetAuraX - auraX) * 0.1;
+      auraY += (targetAuraY - auraY) * 0.1;
+      cursorAura.style.transform = `translate3d(${auraX.toFixed(1)}px, ${auraY.toFixed(1)}px, 0)`;
+    }
+
+    // 2. Watch Film auto-glide
+    if (watchFilmActive && storyStarted && (!chitModal || !chitModal.classList.contains('open'))) {
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      smoothScrollCurrent += 0.95; // calm ~57px/sec film reading pace
+      smoothScrollTarget = smoothScrollCurrent;
+
+      if (smoothScrollCurrent >= maxScroll - 2) {
+        window.scrollTo(0, maxScroll);
+        setWatchFilmState(false);
+      } else {
+        window.scrollTo(0, smoothScrollCurrent);
+      }
+    } else if (isSmoothAnimating) {
+      // 3. Inertial wheel camera damping
+      const diff = smoothScrollTarget - smoothScrollCurrent;
+      if (Math.abs(diff) < 0.45) {
+        smoothScrollCurrent = smoothScrollTarget;
+        window.scrollTo(0, smoothScrollCurrent);
+        isSmoothAnimating = false;
+      } else {
+        smoothScrollCurrent += diff * 0.088;
+        window.scrollTo(0, smoothScrollCurrent);
+      }
+    } else {
+      // Keep synced with native scrollbar drag / touch scroll
+      smoothScrollCurrent = window.scrollY;
+      smoothScrollTarget = window.scrollY;
+    }
+
+    requestAnimationFrame(runCinemaLoop);
+  }
+  requestAnimationFrame(runCinemaLoop);
 
   window.addEventListener(
     'scroll',
@@ -475,17 +781,68 @@
       const curr = window.scrollY;
       scrollVelocity = Math.max(-35, Math.min(35, curr - lastScrollY));
       lastScrollY = curr;
-
-      if (!parallaxTicking) {
-        requestAnimationFrame(updateParallax);
-        parallaxTicking = true;
-      }
+      updateScrollChoreography();
     },
     { passive: true }
   );
+  updateScrollChoreography();
 
   /* ========================================================================
-     6. EPILOGUE — FOREVER & A DAY INTERACTIVE PROMISE
+     6. AWARA KALE FLOATING LANTERNS & INTERACTIVE CHITS LIGHTBOX
+     ======================================================================== */
+  if (lanternBtn) {
+    let lanternCount = 0;
+    lanternBtn.addEventListener('click', () => {
+      lanternCount++;
+      playSoftChime([440, 554.37, 659.25, 880]);
+      spawnLanterns(8);
+      lanternBtnText.textContent =
+        lanternCount === 1
+          ? 'Lantern released — send another ✦'
+          : `Released ${lanternCount} wishes into the night ✦`;
+    });
+  }
+
+  let activeChitIndex = 0;
+
+  function openChitModal(idx) {
+    if (!chitCards.length || !chitModal) return;
+    if (watchFilmActive) setWatchFilmState(false);
+    activeChitIndex = (idx + chitCards.length) % chitCards.length;
+    const card = chitCards[activeChitIndex];
+    chitModalImg.src = card.dataset.src || '';
+    chitModalImg.alt = card.dataset.title || 'Handwritten note';
+    chitModalTitle.textContent = card.dataset.title || '';
+    chitModalNote.textContent = card.dataset.note || '';
+    chitModal.classList.add('open');
+    chitModal.setAttribute('aria-hidden', 'false');
+    playSoftChime([659.25, 783.99]);
+  }
+
+  function closeChitModal() {
+    if (!chitModal) return;
+    chitModal.classList.remove('open');
+    chitModal.setAttribute('aria-hidden', 'true');
+  }
+
+  chitCards.forEach((card, idx) => {
+    card.addEventListener('click', () => openChitModal(idx));
+  });
+
+  if (chitModalBackdrop) chitModalBackdrop.addEventListener('click', closeChitModal);
+  if (chitModalClose) chitModalClose.addEventListener('click', closeChitModal);
+  if (chitPrev) chitPrev.addEventListener('click', () => openChitModal(activeChitIndex - 1));
+  if (chitNext) chitNext.addEventListener('click', () => openChitModal(activeChitIndex + 1));
+
+  window.addEventListener('keydown', (e) => {
+    if (!chitModal || !chitModal.classList.contains('open')) return;
+    if (e.key === 'Escape') closeChitModal();
+    if (e.key === 'ArrowLeft') openChitModal(activeChitIndex - 1);
+    if (e.key === 'ArrowRight') openChitModal(activeChitIndex + 1);
+  });
+
+  /* ========================================================================
+     7. EPILOGUE — FOREVER & A DAY INTERACTIVE PROMISE
      ======================================================================== */
   promiseBtn.addEventListener('click', (e) => {
     const rect = promiseBtn.getBoundingClientRect();
@@ -503,6 +860,12 @@
   });
 
   replayTop.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (watchFilmActive) setWatchFilmState(false);
+    smoothScrollTarget = 0;
+    if (!hasFinePointer || prefersReducedMotion) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      isSmoothAnimating = true;
+    }
   });
 })();

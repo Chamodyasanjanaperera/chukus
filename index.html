@@ -8,21 +8,34 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body class="gate-locked">
+  <!-- Ambient Scene Color-Grading Wash & Warm Lantern Cursor Aura -->
+  <div class="color-grade-wash" id="colorGradeWash" aria-hidden="true"></div>
+  <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
+
   <!-- Ambient Background Canvas (drifting golden light motes & Araliya petals) -->
   <canvas id="atmosphere" aria-hidden="true"></canvas>
 
-  <!-- Subtle film grain & vignette -->
+  <!-- Subtle film grain, vignette, widescreen cinema curtains & top film progress bar -->
   <div class="grain-overlay" aria-hidden="true"></div>
   <div class="vignette-overlay" aria-hidden="true"></div>
+  <div class="cinema-bar cinema-bar-top" aria-hidden="true"></div>
+  <div class="cinema-bar cinema-bar-bottom" aria-hidden="true"></div>
+  <div class="film-progress" aria-hidden="true">
+    <div class="film-progress-fill" id="filmProgressFill"></div>
+  </div>
 
   <!-- Background Soundtrack -->
   <audio id="soundtrack" src="assets/audio/soundtrack.m4a" preload="auto" loop></audio>
 
-  <!-- Floating Audio Control Pill -->
-  <div class="audio-pill" id="audioPill" aria-label="Soundtrack controls">
+  <!-- Floating Top Cinema Controls (Watch Film + Music Pill) -->
+  <div class="audio-pill" id="audioPill" aria-label="Film and soundtrack controls">
+    <button class="film-btn" id="watchFilmBtn" type="button" aria-label="Auto-play story like a movie">
+      <span class="film-icon" id="watchFilmIcon" aria-hidden="true">▸</span>
+      <span id="watchFilmLabel">Watch Film</span>
+    </button>
     <button class="audio-btn" id="audioToggle" type="button" aria-label="Toggle music">
       <span class="eq-bars" aria-hidden="true">
         <span></span><span></span><span></span><span></span>
@@ -33,11 +46,14 @@
 
   <!-- Minimal Chapter Progress Rail -->
   <nav class="chapter-rail" id="chapterRail" aria-label="Story chapters">
+    <a href="#origin" class="rail-dot" data-target="origin" data-label="Prologue · How We Met"></a>
     <a href="#chapter-1" class="rail-dot" data-target="chapter-1" data-label="I · The Quiet Magic"></a>
     <a href="#chapter-2" class="rail-dot" data-target="chapter-2" data-label="II · Araliya"></a>
     <a href="#chapter-3" class="rail-dot" data-target="chapter-3" data-label="III · Side by Side"></a>
     <a href="#chapter-4" class="rail-dot" data-target="chapter-4" data-label="IV · Our Nights"></a>
     <a href="#chapter-5" class="rail-dot" data-target="chapter-5" data-label="V · Awara Kale"></a>
+    <a href="#chapter-6" class="rail-dot" data-target="chapter-6" data-label="VI · Things You Gave Me"></a>
+    <a href="#chapter-7" class="rail-dot" data-target="chapter-7" data-label="VII · Chits I Kept"></a>
     <a href="#epilogue" class="rail-dot" data-target="epilogue" data-label="Forever &amp; a Day"></a>
   </nav>
 
@@ -95,6 +111,62 @@
     </section>
 
     <!-- =======================================================
+         PINNED CINEMA STAGE 0 — HOW IT ALL BEGAN (ARALIYA COUPLE)
+         ======================================================= -->
+    <section class="pinned-stage pinned-stage--couple" data-theme="dusk" aria-label="How our story began">
+      <div class="pinned-frame">
+        <div class="pinned-bg">
+          <img src="assets/art/araliya-couple.jpg" alt="Illustrated portrait of Tutu looking at Chukus with love while offering a white Araliya blossom amidst blooming Araliya garlands" />
+        </div>
+        <div class="pinned-scrim"></div>
+        <div class="pinned-subtitles">
+          <p class="subtitle-beat is-active" data-beat="0">
+            I fell in love with you the very first moment I saw you at the <em>gym</em> — waiting quietly every day just to catch one glimpse of you.
+          </p>
+          <p class="subtitle-beat" data-beat="1">
+            Then one rushed day at the <em>Negombo bus terminal</em> — running for a bus, I caught you out of the corner of my eye… and stopped for just a few breathless seconds.
+          </p>
+          <p class="subtitle-beat" data-beat="2">
+            We became friends. It took me so long to confess my feelings — yet you already knew. <em>My eyes had told you from day one.</em>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         PROLOGUE SCENE — WHAT MY EYES ALREADY TOLD YOU
+         ======================================================= -->
+    <section class="scene" id="origin" data-theme="warm">
+      <div class="scene-inner">
+        <header class="chapter-head reveal">
+          <span class="chapter-num">Prologue · How Our Story Began</span>
+          <h2 class="chapter-title">A Few Seconds &amp; <em>What My Eyes Gave Away</em></h2>
+        </header>
+
+        <div class="origin-split">
+          <div class="editorial-copy">
+            <p class="prose-lg reveal">
+              I used to walk into that gym just hoping you’d be there — quietly waiting, pretending to focus, when really all I wanted was to see you for even a second.
+            </p>
+            <p class="prose-body reveal">
+              We hadn’t even spoken yet, and I was already completely yours. Then came that hurried moment at the Negombo bus terminal — me running to catch a bus, catching sight of you out of the corner of my eye, and somehow talking to you for just a few rushed seconds. Those few seconds changed the direction of my entire life.
+            </p>
+            <p class="prose-lg accent reveal">
+              Long before I finally found the courage to tell you how much I loved you, <em>you already knew — just from looking into my eyes.</em>
+            </p>
+          </div>
+
+          <figure class="photo-card origin-portrait reveal" data-parallax="0.05">
+            <div class="photo-frame glow-gold">
+              <img src="assets/photos/chukus-sunlit.jpg" alt="Chathumi smiling in warm golden sunlight" loading="lazy" />
+            </div>
+            <figcaption class="hand-note">how could my eyes ever hide anything when they were looking back at yours?</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
          CHAPTER I — THE QUIET MAGIC OF YOU
          ======================================================= -->
     <section class="scene" id="chapter-1" data-theme="midnight">
@@ -131,22 +203,38 @@
             </figure>
           </div>
         </div>
+
+        <div class="portrait-feature reveal">
+          <figure class="photo-card portrait-card reveal" data-parallax="0.04">
+            <div class="photo-frame">
+              <img src="assets/photos/chukus-portrait.jpg" alt="Chathumi smiling softly in a black off-shoulder top" loading="lazy" />
+            </div>
+            <figcaption class="hand-note">the eyes I fall for all over again, every single day</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
     <!-- =======================================================
-         INTERLUDE — THE ARALIYA TREE AT DUSK
+         PINNED CINEMA STAGE 1 — THE ARALIYA TREE AT DUSK
          ======================================================= -->
-    <section class="interlude" data-theme="dusk">
-      <div class="interlude-media" data-parallax="0.12">
-        <img src="assets/art/araliya-dusk.jpg" alt="" />
-      </div>
-      <div class="interlude-scrim"></div>
-      <div class="interlude-text">
-        <p class="interlude-quote reveal">
-          “Every white <em>Araliya</em> flower reminds me of you —<br />
-          soft, luminous, and impossible to forget.”
-        </p>
+    <section class="pinned-stage" data-theme="dusk" aria-label="Araliya dusk interlude">
+      <div class="pinned-frame">
+        <div class="pinned-bg">
+          <img src="assets/art/araliya-dusk.jpg" alt="" />
+        </div>
+        <div class="pinned-scrim"></div>
+        <div class="pinned-subtitles">
+          <p class="subtitle-beat is-active" data-beat="0">
+            Every white <em>Araliya</em> flower reminds me of you…
+          </p>
+          <p class="subtitle-beat" data-beat="1">
+            Soft, luminous, and quiet in a loud world.
+          </p>
+          <p class="subtitle-beat" data-beat="2">
+            Even the smallest petal feels sacred <em>when it’s yours.</em>
+          </p>
+        </div>
       </div>
     </section>
 
@@ -178,6 +266,29 @@
             </div>
             <figcaption class="hand-note">everywhere you go, a little piece of magic follows</figcaption>
           </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         PINNED CINEMA STAGE 2 — TWILIGHT SHORELINE
+         ======================================================= -->
+    <section class="pinned-stage" data-theme="warm" aria-label="Twilight shoreline interlude">
+      <div class="pinned-frame">
+        <div class="pinned-bg">
+          <img src="assets/art/beach-twilight.jpg" alt="" />
+        </div>
+        <div class="pinned-scrim"></div>
+        <div class="pinned-subtitles">
+          <p class="subtitle-beat is-active" data-beat="0">
+            Somewhere between the golden sand and the evening tide…
+          </p>
+          <p class="subtitle-beat" data-beat="1">
+            I realized <em>home</em> wasn’t a place on any map.
+          </p>
+          <p class="subtitle-beat" data-beat="2">
+            Home was simply wherever your steps were <em>next to mine.</em>
+          </p>
         </div>
       </div>
     </section>
@@ -293,11 +404,192 @@
           </figure>
         </div>
 
+        <div class="araliya-basin-feature reveal">
+          <figure class="photo-card basin-card reveal" data-parallax="0.04">
+            <div class="photo-frame glow-gold">
+              <img src="assets/photos/awarakale-araliya-bowl.jpg" alt="Her hand with the Awara Kale wristband reaching over a stone basin filled with floating white Araliya blossoms" loading="lazy" />
+            </div>
+            <figcaption class="hand-note">even at Awara Kale, a hundred white araliya blossoms found their way to your fingertips</figcaption>
+          </figure>
+        </div>
+
+        <div class="lantern-moment reveal">
+          <figure class="photo-card lantern-card reveal" data-parallax="0.04">
+            <div class="photo-frame glow-gold">
+              <img src="assets/photos/awarakale-lantern.jpg" alt="Both of their hands releasing a glowing Awara Kale water lantern into the dark" loading="lazy" />
+            </div>
+            <figcaption class="hand-note">both our hands, one glowing lantern, one quiet wish</figcaption>
+          </figure>
+
+          <div class="lantern-copy">
+            <p class="prose-lg">
+              We let a glowing lantern drift across the dark —<br />
+              <em>and every wish I made that night had your name in it.</em>
+            </p>
+            <button class="lantern-btn" id="lanternBtn" type="button">
+              <span aria-hidden="true">✦</span>
+              <span id="lanternBtnText">Release a lantern for us</span>
+            </button>
+          </div>
+        </div>
+
         <div class="keepsake-strip reveal">
           <figure class="keepsake-polaroid">
             <img src="assets/photos/awarakale-moment.jpg" alt="A special memory from the Awara Kale concert night" loading="lazy" />
             <figcaption class="hand-note">a night we’ll smile about years from now — Awara Kale ✦</figcaption>
           </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         PINNED CINEMA STAGE 3 — LAGOON OF FLOATING LANTERNS
+         ======================================================= -->
+    <section class="pinned-stage" data-theme="awarakale" aria-label="Lagoon of floating lanterns">
+      <div class="pinned-frame">
+        <div class="pinned-bg">
+          <img src="assets/art/lantern-lagoon.jpg" alt="" />
+        </div>
+        <div class="pinned-scrim"></div>
+        <div class="pinned-subtitles">
+          <p class="subtitle-beat is-active" data-beat="0">
+            We watched our lantern drift out across the dark water…
+          </p>
+          <p class="subtitle-beat" data-beat="1">
+            A tiny golden flame held steady by <em>both our wishes.</em>
+          </p>
+          <p class="subtitle-beat" data-beat="2">
+            And every wish I made that night had <em>your name</em> inside it.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         CHAPTER VI — THINGS YOU GAVE ME (THAT I NEVER LET GO)
+         ======================================================= -->
+    <section class="scene" id="chapter-6" data-theme="warm">
+      <div class="scene-inner">
+        <header class="chapter-head center reveal">
+          <span class="chapter-num">Chapter VI</span>
+          <h2 class="chapter-title">Things You <em>Gave Me</em></h2>
+        </header>
+
+        <p class="prose-center reveal">
+          You don’t just give gifts — you pour your whole heart into everything you touch. A hoodie covered in your kisses, my birthday cake, star-speckled flowers, and a stack of printed memories… I treasure every single one.
+        </p>
+
+        <div class="hoodie-pair">
+          <figure class="photo-card reveal" data-parallax="0.05">
+            <div class="photo-frame">
+              <img src="assets/photos/hoodie-closeup.jpg" alt="Handmade grey hoodie covered in her red lipstick kisses" loading="lazy" />
+            </div>
+            <figcaption class="hand-note">hundreds of your kisses, made by hand just for me</figcaption>
+          </figure>
+
+          <figure class="photo-card offset-down reveal" data-parallax="-0.05">
+            <div class="photo-frame">
+              <img src="assets/photos/hoodie-wearing.jpg" alt="Wearing the lipstick-kiss hoodie she made" loading="lazy" />
+            </div>
+            <figcaption class="hand-note">wearing your love everywhere I go</figcaption>
+          </figure>
+        </div>
+
+        <div class="gifts-triptych">
+          <figure class="photo-card reveal" data-parallax="0.04">
+            <div class="photo-frame">
+              <img src="assets/photos/birthday-cake.jpg" alt="Chocolate birthday cake written Happy Birthday Tutu" loading="lazy" />
+            </div>
+            <figcaption class="hand-note">“Happy Birthday Tutu...” — the sweetest birthday</figcaption>
+          </figure>
+
+          <figure class="photo-card reveal" data-parallax="-0.04">
+            <div class="photo-frame">
+              <img src="assets/photos/flower-bouquet.jpg" alt="Purple and crimson flower bouquet decorated with tiny star sequins" loading="lazy" />
+            </div>
+            <figcaption class="hand-note">flowers &amp; tiny stars you picked out for me</figcaption>
+          </figure>
+
+          <figure class="photo-card reveal" data-parallax="0.04">
+            <div class="photo-frame">
+              <img src="assets/photos/photo-cards.jpg" alt="Printed Sujatha Diyani cards, birthday card, and couple photos" loading="lazy" />
+            </div>
+            <figcaption class="hand-note">every card &amp; printed photo you ever handed me</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         CHAPTER VII — THE CHITS I STILL KEEP
+         ======================================================= -->
+    <section class="scene" id="chapter-7" data-theme="dusk">
+      <div class="scene-inner">
+        <header class="chapter-head center reveal">
+          <span class="chapter-num">Chapter VII · Little Papers, Big Love</span>
+          <h2 class="chapter-title">The Chits I <em>Still Read</em></h2>
+        </header>
+
+        <p class="prose-center reveal">
+          Did you know I never threw a single folded paper away? Whenever I miss you, I still open these and read your handwriting all over again. <em>Tap any note to unfold it.</em>
+        </p>
+
+        <div class="chits-grid">
+          <button
+            class="chit-card reveal"
+            type="button"
+            data-src="assets/photos/chit-trust.jpg"
+            data-title="“All you have to do is come with me. Just trust me.”"
+            data-note="And I do — I’d follow you anywhere, Chukus."
+          >
+            <div class="chit-thumb">
+              <img src="assets/photos/chit-trust.jpg" alt="Folded blue handwritten note saying All you have to do is come with me" loading="lazy" />
+              <span class="chit-badge">Tap to unfold</span>
+            </div>
+            <span class="chit-caption">“Just trust me...”</span>
+          </button>
+
+          <button
+            class="chit-card reveal"
+            type="button"
+            data-src="assets/photos/chit-rain.jpg"
+            data-title="“I believe in running through the rain...”"
+            data-note="With your kiss pressed right onto the paper ♡"
+          >
+            <div class="chit-thumb">
+              <img src="assets/photos/chit-rain.jpg" alt="Folded blue handwritten note with a lipstick kiss" loading="lazy" />
+              <span class="chit-badge">Tap to unfold</span>
+            </div>
+            <span class="chit-caption">“Running through the rain...”</span>
+          </button>
+
+          <button
+            class="chit-card reveal"
+            type="button"
+            data-src="assets/photos/chit-comic.jpg"
+            data-title="“Do you love me?? — You’re too tall — Hang on”"
+            data-note="Still the cutest drawing anyone has ever made for me."
+          >
+            <div class="chit-thumb">
+              <img src="assets/photos/chit-comic.jpg" alt="Hand-drawn comic note asking Do you love me with a lipstick kiss" loading="lazy" />
+              <span class="chit-badge">Tap to unfold</span>
+            </div>
+            <span class="chit-caption">“Do you love me??”</span>
+          </button>
+
+          <button
+            class="chit-card reveal"
+            type="button"
+            data-src="assets/photos/chit-birthday.jpg"
+            data-title="“Happy birthday tutu — the heart still cares and wants the same person a million times. ♡”"
+            data-note="Every word on this page lives in my heart forever."
+          >
+            <div class="chit-thumb">
+              <img src="assets/photos/chit-birthday.jpg" alt="Handwritten birthday letter to Tutu with cute drawings" loading="lazy" />
+              <span class="chit-badge">Tap to unfold</span>
+            </div>
+            <span class="chit-caption">My favorite birthday letter ♡</span>
+          </button>
         </div>
       </div>
     </section>
@@ -320,7 +612,13 @@
             You are the best thing that has ever happened to my life.
           </p>
           <p class="letter-line">
+            From waiting quietly at the gym just to see you walk in, and those few rushed seconds at the Negombo bus terminal… to every laugh, every folded chit, and every night under the lights — loving you has been my favorite journey.
+          </p>
+          <p class="letter-line">
             Thank you for your warmth, your laughter, your gentle heart, and for making every ordinary day feel extraordinary just by being in it.
+          </p>
+          <p class="letter-line">
+            Just like you wrote to me — when love is real, the heart still cares and wants the same person a million times. My heart will always choose you, Chukus.
           </p>
           <p class="letter-line">
             I love you so much — more than any words on a screen could ever hold.
@@ -342,7 +640,7 @@
             <p class="postscript-text">
               Always yours — in every season, under every sky, for every tomorrow still waiting for us.
             </p>
-            <p class="postscript-sign">Forever yours ♥</p>
+            <p class="postscript-sign">Forever yours, Tutu ♥</p>
           </div>
         </div>
 
@@ -354,6 +652,25 @@
 
   </main>
 
-  <script src="script.js"></script>
+  <!-- Keepsake Lightbox Modal for Unfolding Chits -->
+  <div class="chit-modal" id="chitModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="chit-modal-backdrop" id="chitModalBackdrop"></div>
+    <div class="chit-modal-panel">
+      <button class="chit-modal-close" id="chitModalClose" type="button" aria-label="Close note">✕</button>
+      <div class="chit-modal-img-wrap">
+        <img id="chitModalImg" src="" alt="" />
+      </div>
+      <div class="chit-modal-meta">
+        <p class="chit-modal-title" id="chitModalTitle"></p>
+        <p class="chit-modal-note" id="chitModalNote"></p>
+      </div>
+      <div class="chit-modal-nav">
+        <button class="chit-nav-btn" id="chitPrev" type="button">← Previous note</button>
+        <button class="chit-nav-btn" id="chitNext" type="button">Next note →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js?v=5"></script>
 </body>
 </html>
