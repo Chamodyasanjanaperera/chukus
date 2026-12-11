@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Chukus — Forever and a Day</title>
+  <meta name="description" content="A quiet interactive story for Chathumi — my Chukus." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="gate-locked">
+  <!-- Ambient Background Canvas (drifting golden light motes & Araliya petals) -->
+  <canvas id="atmosphere" aria-hidden="true"></canvas>
+
+  <!-- Subtle film grain & vignette -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="vignette-overlay" aria-hidden="true"></div>
+
+  <!-- Background Soundtrack -->
+  <audio id="soundtrack" src="assets/audio/soundtrack.m4a" preload="auto" loop></audio>
+
+  <!-- Floating Audio Control Pill -->
+  <div class="audio-pill" id="audioPill" aria-label="Soundtrack controls">
+    <button class="audio-btn" id="audioToggle" type="button" aria-label="Toggle music">
+      <span class="eq-bars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </span>
+      <span class="audio-label" id="audioLabel">Sound On</span>
+    </button>
+  </div>
+
+  <!-- Minimal Chapter Progress Rail -->
+  <nav class="chapter-rail" id="chapterRail" aria-label="Story chapters">
+    <a href="#chapter-1" class="rail-dot" data-target="chapter-1" data-label="I · The Quiet Magic"></a>
+    <a href="#chapter-2" class="rail-dot" data-target="chapter-2" data-label="II · Araliya"></a>
+    <a href="#chapter-3" class="rail-dot" data-target="chapter-3" data-label="III · Side by Side"></a>
+    <a href="#chapter-4" class="rail-dot" data-target="chapter-4" data-label="IV · Our Nights"></a>
+    <a href="#chapter-5" class="rail-dot" data-target="chapter-5" data-label="V · Awara Kale"></a>
+    <a href="#epilogue" class="rail-dot" data-target="epilogue" data-label="Forever &amp; a Day"></a>
+  </nav>
+
+  <!-- =========================================================
+       PROLOGUE — THE OPENING GATE (Interactive Trace / Bloom)
+       ========================================================= -->
+  <section class="gate" id="gate" aria-label="Story opening">
+    <div class="gate-bg">
+      <img src="assets/art/araliya-hero.jpg" alt="" class="gate-araliya-img" />
+    </div>
+
+    <canvas id="gateCanvas" class="gate-canvas" aria-hidden="true"></canvas>
+
+    <div class="gate-content">
+      <p class="eyebrow fade-in-slow">A quiet story for Chathumi</p>
+      <h1 class="gate-title fade-in-slow delay-1">
+        For <em>Chukus</em>
+      </h1>
+      <p class="gate-subtitle fade-in-slow delay-2">
+        Turn your sound on. Trace a gentle line across the dark — or touch the flower below — to begin.
+      </p>
+
+      <div class="gate-progress-wrap fade-in-slow delay-3">
+        <div class="gate-progress-track">
+          <div class="gate-progress-fill" id="gateProgressFill"></div>
+        </div>
+        <span class="gate-hint" id="gateHint">Draw gently with your finger or mouse</span>
+      </div>
+
+      <button class="begin-btn fade-in-slow delay-3" id="beginBtn" type="button">
+        <span class="begin-btn-glow"></span>
+        <span>Touch to Begin with Music</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN SCROLLYTELLING EXPERIENCE
+       ========================================================= -->
+  <main class="story" id="story">
+
+    <!-- OPENING SCROLL INVITATION -->
+    <section class="scene scene-intro" data-theme="midnight">
+      <div class="scene-inner narrow center">
+        <span class="ornament reveal">✦</span>
+        <p class="poetic-lead reveal">
+          Before you, days simply passed.<br />
+          <em>With you, they became memories I never want to lose.</em>
+        </p>
+        <p class="scroll-cue reveal">
+          <span>Scroll slowly</span>
+          <span class="scroll-line"></span>
+        </p>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         CHAPTER I — THE QUIET MAGIC OF YOU
+         ======================================================= -->
+    <section class="scene" id="chapter-1" data-theme="midnight">
+      <div class="scene-inner">
+        <header class="chapter-head reveal">
+          <span class="chapter-num">Chapter I</span>
+          <h2 class="chapter-title">The Quiet Magic of <em>You</em></h2>
+        </header>
+
+        <div class="editorial-split">
+          <figure class="photo-card tall reveal" data-parallax="0.06">
+            <div class="photo-frame">
+              <img src="assets/photos/chukus-dress.jpg" alt="Chathumi in a cream pleated dress with a white Araliya flower behind her ear" loading="lazy" />
+            </div>
+            <figcaption class="hand-note">an araliya behind your ear &amp; the whole night went quiet</figcaption>
+          </figure>
+
+          <div class="editorial-copy">
+            <p class="prose-lg reveal">
+              Some people walk into your life and make noise.
+            </p>
+            <p class="prose-lg accent reveal">
+              You walked into mine and made everything feel like <em>home</em>.
+            </p>
+            <p class="prose-body reveal">
+              Even in a crowded place, under a hundred warm lights, my eyes only ever know how to find one person — you, Chukus.
+            </p>
+
+            <figure class="photo-card inset reveal" data-parallax="-0.05">
+              <div class="photo-frame">
+                <img src="assets/photos/mirror-garden.jpg" alt="Chathumi reflected in a golden mirror under pink bougainvillea" loading="lazy" />
+              </div>
+              <figcaption class="hand-note">my favorite view, always</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         INTERLUDE — THE ARALIYA TREE AT DUSK
+         ======================================================= -->
+    <section class="interlude" data-theme="dusk">
+      <div class="interlude-media" data-parallax="0.12">
+        <img src="assets/art/araliya-dusk.jpg" alt="" />
+      </div>
+      <div class="interlude-scrim"></div>
+      <div class="interlude-text">
+        <p class="interlude-quote reveal">
+          “Every white <em>Araliya</em> flower reminds me of you —<br />
+          soft, luminous, and impossible to forget.”
+        </p>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         CHAPTER II — LITTLE THINGS YOU LEAVE BEHIND
+         ======================================================= -->
+    <section class="scene" id="chapter-2" data-theme="dusk">
+      <div class="scene-inner">
+        <header class="chapter-head center reveal">
+          <span class="chapter-num">Chapter II</span>
+          <h2 class="chapter-title">White Petals &amp; <em>Warm Lights</em></h2>
+        </header>
+
+        <p class="prose-center reveal">
+          I love how much you adore Araliya flowers — the way a single white petal in warm lamp light can make your whole face glow. You turn the smallest, quietest details into things I want to keep forever.
+        </p>
+
+        <div class="diptych-pair">
+          <figure class="photo-card reveal" data-parallax="0.05">
+            <div class="photo-frame">
+              <img src="assets/photos/araliya-lamp.jpg" alt="White Araliya flowers held softly in warm lamp light" loading="lazy" />
+            </div>
+            <figcaption class="hand-note">white araliya in golden light</figcaption>
+          </figure>
+
+          <figure class="photo-card offset-down reveal" data-parallax="-0.05">
+            <div class="photo-frame">
+              <img src="assets/photos/araliya-bag.jpg" alt="A single white Araliya blossom resting on her bag" loading="lazy" />
+            </div>
+            <figcaption class="hand-note">everywhere you go, a little piece of magic follows</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         CHAPTER III — SIDE BY SIDE
+         ======================================================= -->
+    <section class="scene" id="chapter-3" data-theme="warm">
+      <div class="scene-inner">
+        <header class="chapter-head reveal">
+          <span class="chapter-num">Chapter III</span>
+          <h2 class="chapter-title">Side by <em>Side</em></h2>
+        </header>
+
+        <div class="editorial-split reverse">
+          <figure class="photo-card tall reveal" data-parallax="0.06">
+            <div class="photo-frame">
+              <img src="assets/photos/beach-feet.jpg" alt="Two pairs of feet resting side by side on golden beach sand by the evening sea" loading="lazy" />
+            </div>
+            <figcaption class="hand-note">golden sand, dark sea, nowhere else I’d rather be</figcaption>
+          </figure>
+
+          <div class="editorial-copy">
+            <p class="prose-lg reveal">
+              I don’t need grand places or perfect plans.
+            </p>
+            <p class="prose-body reveal">
+              Golden sand under our feet, quiet waves rolling in, your bag on my shoulder, and my arm around you — that is already my favorite place on earth.
+            </p>
+
+            <figure class="photo-card inset reveal" data-parallax="-0.04">
+              <div class="photo-frame">
+                <img src="assets/photos/by-your-side.jpg" alt="Walking together on the grass, holding her close and carrying her bag" loading="lazy" />
+              </div>
+              <figcaption class="hand-note">holding you close &amp; carrying your bag, always</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         CHAPTER IV — OUR NIGHTS & LAUGHTER
+         ======================================================= -->
+    <section class="scene" id="chapter-4" data-theme="midnight">
+      <div class="scene-inner">
+        <header class="chapter-head center reveal">
+          <span class="chapter-num">Chapter IV</span>
+          <h2 class="chapter-title">Our Nights &amp; <em>Laughter</em></h2>
+        </header>
+
+        <p class="prose-center reveal">
+          Dark cinema halls, spinning carnival lights, warm city streets at night — every ordinary evening turns into a favorite story simply because you’re the one laughing beside me.
+        </p>
+
+        <div class="triptych">
+          <figure class="photo-card reveal" data-parallax="0.04">
+            <div class="photo-frame">
+              <img src="assets/photos/cinema-date.jpg" alt="Together in the purple glow of a movie theater" loading="lazy" />
+            </div>
+            <figcaption class="hand-note">movie nights in the dark</figcaption>
+          </figure>
+
+          <figure class="photo-card featured-mid reveal" data-parallax="-0.05">
+            <div class="photo-frame">
+              <img src="assets/photos/carnival-night.jpg" alt="Smiling together on a glowing carnival ride at night" loading="lazy" />
+            </div>
+            <figcaption class="hand-note">lights spinning, smiles brighter</figcaption>
+          </figure>
+
+          <figure class="photo-card reveal" data-parallax="0.04">
+            <div class="photo-frame">
+              <img src="assets/photos/night-walk.jpg" alt="Chathumi smiling softly on a warm-lit street at night" loading="lazy" />
+            </div>
+            <figcaption class="hand-note">the prettiest smile under streetlamps</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         CHAPTER V — AWARA KALE (UNDER THE FAIRY LIGHTS)
+         ======================================================= -->
+    <section class="scene scene-awarakale" id="chapter-5" data-theme="awarakale">
+      <div class="awarakale-backdrop" data-parallax="0.1">
+        <img src="assets/art/awarakale-sky.jpg" alt="" />
+      </div>
+      <div class="awarakale-scrim"></div>
+
+      <div class="scene-inner awarakale-inner">
+        <header class="chapter-head center reveal">
+          <span class="chapter-num">Chapter V · A Night We’ll Keep Forever</span>
+          <h2 class="chapter-title">Under the Lights of <em>Awara Kale</em></h2>
+        </header>
+
+        <p class="prose-center reveal">
+          Music floating through the night air, warm string lights overhead, an Araliya flower held between our tickets, and your head resting next to mine. If I could freeze one night in time, I’d keep us right here.
+        </p>
+
+        <div class="awarakale-showcase">
+          <figure class="photo-card reveal" data-parallax="0.05">
+            <div class="photo-frame glow-gold">
+              <img src="assets/photos/awarakale-tickets.jpg" alt="Holding Awara Kale concert tickets and a white Araliya flower beneath glowing fairy lights" loading="lazy" />
+            </div>
+            <figcaption class="hand-note">two tickets, one araliya &amp; a sky full of lights</figcaption>
+          </figure>
+
+          <figure class="photo-card offset-down reveal" data-parallax="-0.05">
+            <div class="photo-frame glow-gold">
+              <img src="assets/photos/awarakale-selfie.jpg" alt="Smiling together under the fairy lights at the Awara Kale concert" loading="lazy" />
+            </div>
+            <figcaption class="hand-note">my whole world right beside me</figcaption>
+          </figure>
+        </div>
+
+        <div class="keepsake-strip reveal">
+          <figure class="keepsake-polaroid">
+            <img src="assets/photos/awarakale-moment.jpg" alt="A special memory from the Awara Kale concert night" loading="lazy" />
+            <figcaption class="hand-note">a night we’ll smile about years from now — Awara Kale ✦</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         EPILOGUE — FOREVER AND A DAY
+         ======================================================= -->
+    <section class="scene scene-epilogue" id="epilogue" data-theme="midnight">
+      <div class="epilogue-araliya" aria-hidden="true">
+        <img src="assets/art/araliya-hero.jpg" alt="" />
+      </div>
+
+      <div class="scene-inner narrow center epilogue-inner">
+        <span class="chapter-num reveal">Epilogue</span>
+
+        <div class="letter-card reveal">
+          <p class="letter-salutation">My dearest Chukus,</p>
+
+          <p class="letter-line">
+            You are the best thing that has ever happened to my life.
+          </p>
+          <p class="letter-line">
+            Thank you for your warmth, your laughter, your gentle heart, and for making every ordinary day feel extraordinary just by being in it.
+          </p>
+          <p class="letter-line">
+            I love you so much — more than any words on a screen could ever hold.
+          </p>
+
+          <p class="letter-vow">
+            Be with me,<br />
+            <em>forever and a day.</em>
+          </p>
+
+          <div class="promise-wrap">
+            <button class="promise-btn" id="promiseBtn" type="button">
+              <span class="promise-heart" aria-hidden="true">♡</span>
+              <span id="promiseBtnText">Forever &amp; a day</span>
+            </button>
+          </div>
+
+          <div class="postscript" id="postscript" aria-live="polite">
+            <p class="postscript-text">
+              Always yours — in every season, under every sky, for every tomorrow still waiting for us.
+            </p>
+            <p class="postscript-sign">Forever yours ♥</p>
+          </div>
+        </div>
+
+        <button class="replay-link reveal" id="replayTop" type="button">
+          ↑ Read our story from the beginning
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
