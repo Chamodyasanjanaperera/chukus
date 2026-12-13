@@ -1092,8 +1092,12 @@
   }
   requestAnimationFrame(renderCosmosCanvas);
 
+  let filmAutoPausedAtEpilogue = false;
+  let isWarping = false;
+
   function setWatchFilmState(active) {
     watchFilmActive = active;
+    if (active) filmAutoPausedAtEpilogue = false;
     body.classList.toggle('cinema-mode', active);
     if (watchFilmBtn) watchFilmBtn.classList.toggle('active', active);
     if (watchFilmIcon) watchFilmIcon.textContent = active ? '❚❚' : '▸';
@@ -1108,6 +1112,7 @@
 
   if (watchFilmBtn) {
     watchFilmBtn.addEventListener('click', () => {
+      filmAutoPausedAtEpilogue = false;
       setWatchFilmState(!watchFilmActive);
     });
   }
@@ -1157,11 +1162,17 @@
     );
   }
 
-  // Pause Watch Film mode if user touches screen or presses navigation keys
+  // Pause Watch Film mode if user touches screen (except interactive control/portal buttons) or presses navigation keys
   window.addEventListener(
     'touchstart',
-    () => {
-      if (watchFilmActive) setWatchFilmState(false);
+    (e) => {
+      if (e.target && e.target.closest && e.target.closest('.promise-btn, .film-btn, .audio-btn, .portal-back-pill')) {
+        return;
+      }
+      if (watchFilmActive) {
+        filmAutoPausedAtEpilogue = false;
+        setWatchFilmState(false);
+      }
     },
     { passive: true }
   );
@@ -1195,8 +1206,8 @@
       }
     }
 
-    // 2. Watch Film auto-glide with smart scene-aware cinema pacing
-    if (watchFilmActive && storyStarted && (!chitModal || !chitModal.classList.contains('open'))) {
+    // 2. Watch Film auto-glide with smart scene-aware cinema pacing (holds seamlessly during heart-portal flight)
+    if (watchFilmActive && !isWarping && storyStarted && (!chitModal || !chitModal.classList.contains('open'))) {
       const vh = window.innerHeight;
       let targetSpeed = 1.0; // default calm reading pace (~60px/sec)
 
@@ -1234,6 +1245,7 @@
 
       if (smoothScrollCurrent >= maxScroll - 2) {
         window.scrollTo(0, maxScroll);
+        if (!secretUnlocked) filmAutoPausedAtEpilogue = true;
         setWatchFilmState(false);
       } else {
         window.scrollTo(0, smoothScrollCurrent);
@@ -1329,7 +1341,6 @@
      7. EPILOGUE — PHYSICAL PASS-THROUGH HEART PORTAL INTO THE UNIVERSE
         (Opens a real starry aperture INSIDE his chest & flies camera THROUGH it!)
      ======================================================================== */
-  let isWarping = false;
 
   function computeHeartScreenPos() {
     const vw = window.innerWidth;
@@ -1381,7 +1392,10 @@
   function enterPortalWorld(originX, originY) {
     if (isWarping || secretUnlocked) return;
     isWarping = true;
-    if (watchFilmActive) setWatchFilmState(false);
+    // Keep Watch Film seamlessly active across the heart-portal flight (or resume if it just reached the Epilogue)
+    if (filmAutoPausedAtEpilogue && !watchFilmActive) {
+      setWatchFilmState(true);
+    }
 
     spawnPetalBurst(originX, originY, 32);
     playSoftChime([523.25, 659.25, 783.99]);
