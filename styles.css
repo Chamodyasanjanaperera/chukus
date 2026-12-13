@@ -14,6 +14,7 @@
   --bg-dusk: #130e10;
   --bg-warm: #120f0c;
   --bg-awarakale: #090d17;
+  --bg-cosmic: #040711;
   --bg-current: #080a10;
   --grade-color: rgba(62, 86, 155, 0.16);
 
@@ -147,6 +148,270 @@ body.cinema-mode .cinema-bar-bottom {
   transition: width 0.08s linear;
 }
 
+/* Continuous Fixed Cosmic Universe Backdrop (100% Zero-Seam Across Entire Finale) */
+
+.fixed-cosmos {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: #03050c;
+  will-change: opacity;
+}
+
+.fixed-cosmos-realms {
+  position: absolute;
+  inset: -4%;
+  will-change: transform;
+}
+
+.cosmic-realm {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+#cosmicRealm1 {
+  opacity: 0.88;
+}
+
+/* Exact coordinates of the glowing blue Earth & golden sunrise rim on golden-river-planet.jpg! */
+#cosmicRealm3 {
+  transform-origin: 51% 34%;
+}
+
+/* Our Forever Cliffside World inside the exact same fixed viewport = ZERO seam lines ever! */
+#cosmicRealm4 {
+  transform-origin: 50% 50%;
+}
+
+.earth-entry-glow {
+  position: absolute;
+  inset: -15%;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 52% 38%,
+    rgba(255, 246, 222, 0.96) 0%,
+    rgba(246, 192, 108, 0.72) 24%,
+    rgba(130, 182, 255, 0.34) 52%,
+    transparent 76%
+  );
+  will-change: opacity;
+}
+
+.cosmos-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.fixed-cosmos-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: radial-gradient(circle at 50% 50%, transparent 44%, rgba(2, 4, 10, 0.62) 100%);
+  transition: opacity 1s ease;
+}
+
+/* Physical Pass-Through Heart Portal Cutscene (Real Radial Aperture Opening INSIDE His Heart Into the Live 3D Universe!) */
+
+.heart-dive-cutscene {
+  position: fixed;
+  inset: 0;
+  z-index: 86;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  overflow: hidden;
+  --heart-x: 45.5%;
+  --heart-y: 85%;
+  --hole-inner: 0px;
+  --hole-outer: 0px;
+  /* Transparent hole centered directly over his heart reveals the live 3D universe behind it! */
+  mask-image: radial-gradient(
+    circle at var(--heart-x) var(--heart-y),
+    transparent 0px,
+    transparent var(--hole-inner),
+    rgba(0, 0, 0, 0.55) calc((var(--hole-inner) + var(--hole-outer)) * 0.5),
+    black var(--hole-outer)
+  );
+  -webkit-mask-image: radial-gradient(
+    circle at var(--heart-x) var(--heart-y),
+    transparent 0px,
+    transparent var(--hole-inner),
+    rgba(0, 0, 0, 0.55) calc((var(--hole-inner) + var(--hole-outer)) * 0.5),
+    black var(--hole-outer)
+  );
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.8s ease;
+}
+
+.heart-dive-cutscene.visible {
+  visibility: visible;
+  opacity: 1;
+}
+
+.heart-dive-stage {
+  position: absolute;
+  inset: 0;
+  background: #03050c;
+  transform-origin: var(--heart-x) var(--heart-y);
+  transform: scale(1);
+  will-change: transform;
+}
+
+.heart-dive-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+.heart-beat-aura {
+  position: absolute;
+  left: var(--heart-x);
+  top: var(--heart-y);
+  width: 260px;
+  height: 260px;
+  margin-left: -130px;
+  margin-top: -130px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(255, 248, 224, 0.94) 0%,
+    rgba(246, 204, 118, 0.58) 28%,
+    rgba(246, 192, 98, 0.16) 55%,
+    transparent 74%
+  );
+  mix-blend-mode: screen;
+  transform: scale(0.75);
+  opacity: 0.45;
+}
+
+.heart-dive-cutscene.pulsing .heart-beat-aura {
+  animation: warmHeartPulse 0.85s ease-in-out 2;
+}
+
+@keyframes warmHeartPulse {
+  0%, 100% { transform: scale(0.78); opacity: 0.45; }
+  28% { transform: scale(1.36); opacity: 1; }
+  48% { transform: scale(0.95); opacity: 0.65; }
+  70% { transform: scale(1.22); opacity: 0.92; }
+}
+
+/* Glowing golden-starlight rim tracing the exact expanding edge of his open heart as camera passes through! */
+.heart-aperture-rim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background: radial-gradient(
+    circle at var(--heart-x) var(--heart-y),
+    transparent calc(var(--hole-inner) - 6px),
+    rgba(255, 244, 212, 0.92) calc(var(--hole-inner) + 14px),
+    rgba(246, 198, 108, 0.58) calc(var(--hole-outer) + 10px),
+    rgba(138, 182, 255, 0.26) calc(var(--hole-outer) + 46px),
+    transparent calc(var(--hole-outer) + 110px)
+  );
+  will-change: opacity;
+}
+
+.heart-dive-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(32px, 6vh, 62px);
+  z-index: 3;
+  text-align: center;
+  padding: 0 24px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.6s ease, transform 0.6s var(--ease-out-expo);
+}
+
+.heart-dive-cutscene.caption-on .heart-dive-caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.heart-dive-caption p {
+  display: inline-block;
+  padding: 10px 24px;
+  border-radius: 999px;
+  background: rgba(5, 8, 16, 0.58);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.2rem, 2.3vw, 1.58rem);
+  color: var(--ivory);
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.92);
+}
+
+/* Pure 35mm Velvet-Starlight Cinema Dissolve Curtain (Smooth, Refined, Zero Cartoon Effects) */
+
+.cinema-dissolve-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  background: #03050c;
+  transition:
+    opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 1.05s ease;
+}
+
+.cinema-dissolve-curtain.fading-in {
+  visibility: visible;
+  opacity: 1;
+}
+
+.cinema-dissolve-curtain.fading-out {
+  visibility: visible;
+  opacity: 0;
+  transition:
+    opacity 1.35s var(--ease-out-expo),
+    visibility 1.35s ease;
+}
+
+.cinema-dissolve-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(232, 195, 122, 0.14) 0%,
+    rgba(88, 128, 225, 0.08) 38%,
+    transparent 70%
+  );
+}
+
+/* Soft optical rack-focus dissolve on main story when transitioning */
+#story,
+.secret-universe {
+  transition: filter 0.9s ease, transform 0.95s var(--ease-out-expo);
+}
+
+body.is-dissolving #story,
+body.is-dissolving .secret-universe {
+  filter: blur(12px);
+  transform: scale(1.025);
+}
+
 #atmosphere {
   position: fixed;
   inset: 0;
@@ -164,6 +429,46 @@ body.cinema-mode .cinema-bar-bottom {
   opacity: 0.045;
   background-image: radial-gradient(rgba(255, 255, 255, 0.4) 0.5px, transparent 0.5px);
   background-size: 3px 3px;
+}
+
+/* Slow Breathing 35mm Anamorphic Film Light-Leak Wash Across Entire Experience */
+
+.film-light-leak {
+  position: fixed;
+  inset: -10%;
+  pointer-events: none;
+  z-index: 3;
+  mix-blend-mode: screen;
+  opacity: 0.55;
+  background:
+    radial-gradient(ellipse 46% 34% at 12% 18%, rgba(236, 174, 92, 0.075), transparent 72%),
+    radial-gradient(ellipse 42% 38% at 88% 78%, rgba(112, 152, 235, 0.065), transparent 74%);
+  animation: anamorphicDrift 18s ease-in-out infinite alternate;
+}
+
+@keyframes anamorphicDrift {
+  0% { transform: translate3d(-2%, -1%, 0) scale(1); opacity: 0.42; }
+  50% { transform: translate3d(1.5%, 1.5%, 0) scale(1.05); opacity: 0.68; }
+  100% { transform: translate3d(-1%, 2%, 0) scale(1.02); opacity: 0.48; }
+}
+
+/* Scroll-Drawn Golden Fate Threads Connecting Chapters */
+
+.story-filament {
+  position: relative;
+  width: 1px;
+  height: clamp(78px, 11vh, 124px);
+  margin: clamp(44px, 6vw, 76px) auto 0;
+  background: rgba(246, 240, 228, 0.09);
+  overflow: hidden;
+}
+
+.story-filament span {
+  display: block;
+  width: 100%;
+  height: var(--filament-fill, 0%);
+  background: linear-gradient(180deg, rgba(232, 195, 122, 0.15), var(--gold));
+  box-shadow: 0 0 10px rgba(232, 195, 122, 0.9);
 }
 
 .vignette-overlay {
@@ -237,6 +542,44 @@ body.cinema-mode .audio-pill {
 .film-icon {
   font-size: 11px;
   color: var(--gold);
+}
+
+.portal-back-pill {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 195, 122, 0.42);
+  background: rgba(10, 12, 20, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--gold);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.3s ease, background 0.3s ease, transform 0.25s ease;
+}
+
+.portal-back-pill:hover {
+  border-color: var(--gold);
+  background: rgba(18, 20, 32, 0.9);
+  transform: translateY(-1px);
+}
+
+body.in-secret-world .portal-back-pill {
+  display: inline-flex;
+}
+
+body.in-secret-world #story {
+  display: none;
+}
+
+body.in-secret-world .chapter-rail {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .audio-btn {
@@ -716,11 +1059,21 @@ body.cinema-mode .audio-pill {
 .is-visible .photo-frame img {
   transform: none;
   filter: none;
+  animation: kenBurnsCinema 16s ease-in-out 1.8s infinite alternate;
+}
+
+.photo-card:nth-child(even).is-visible .photo-frame img {
+  animation-direction: alternate-reverse;
+}
+
+@keyframes kenBurnsCinema {
+  0% { transform: scale(1) translate3d(0, 0, 0); }
+  100% { transform: scale(1.045) translate3d(-0.7%, -0.5%, 0); }
 }
 
 .photo-card.is-visible .photo-frame:hover img,
 .is-visible .photo-frame:hover img {
-  transform: scale(1.03);
+  transform: scale(1.045);
   filter: none;
 }
 
@@ -805,14 +1158,16 @@ body.cinema-mode .audio-pill {
   inset: 0;
   z-index: 1;
   background:
-    radial-gradient(circle at 50% 50%, rgba(8, 10, 16, 0.22) 0%, rgba(8, 10, 16, 0.65) 100%),
     linear-gradient(
       180deg,
       var(--bg-current) 0%,
-      rgba(8, 10, 16, 0.24) 22%,
-      rgba(8, 10, 16, 0.3) 78%,
+      var(--bg-current) 3%,
+      rgba(8, 10, 16, 0.24) 24%,
+      rgba(8, 10, 16, 0.28) 76%,
+      var(--bg-current) 97%,
       var(--bg-current) 100%
-    );
+    ),
+    radial-gradient(circle at 50% 50%, rgba(8, 10, 16, 0.18) 0%, rgba(8, 10, 16, 0.68) 100%);
 }
 
 .pinned-subtitles {
@@ -872,9 +1227,11 @@ body.cinema-mode .audio-pill {
     linear-gradient(
       180deg,
       var(--bg-current) 0%,
-      rgba(8, 10, 16, 0.06) 18%,
-      rgba(8, 10, 16, 0.12) 56%,
-      rgba(8, 10, 16, 0.82) 82%,
+      var(--bg-current) 3%,
+      rgba(8, 10, 16, 0.06) 22%,
+      rgba(8, 10, 16, 0.14) 56%,
+      rgba(8, 10, 16, 0.84) 80%,
+      var(--bg-current) 97%,
       var(--bg-current) 100%
     );
 }
@@ -882,6 +1239,32 @@ body.cinema-mode .audio-pill {
 .pinned-stage--couple .subtitle-beat {
   font-size: clamp(1.35rem, 2.7vw, 2.15rem);
   max-width: 760px;
+}
+
+/* Enhanced Real Sunset Beach Stage: float subtitles in upper twilight sky so her silhouette in the surf stays unobstructed */
+
+.pinned-stage--beach .pinned-frame {
+  align-items: start;
+  padding-top: clamp(76px, 14vh, 138px);
+}
+
+.pinned-stage--beach .pinned-bg img {
+  opacity: 0.92;
+  object-position: center 62%;
+}
+
+.pinned-stage--beach .pinned-scrim {
+  background:
+    linear-gradient(
+      180deg,
+      var(--bg-current) 0%,
+      var(--bg-current) 2.5%,
+      rgba(8, 10, 16, 0.52) 18%,
+      rgba(8, 10, 16, 0.08) 48%,
+      rgba(8, 10, 16, 0.14) 78%,
+      var(--bg-current) 97.5%,
+      var(--bg-current) 100%
+    );
 }
 
 /* Movie-Credit Word-by-Word Stagger */
@@ -935,10 +1318,12 @@ body.cinema-mode .audio-pill {
   z-index: 1;
   background: linear-gradient(
     180deg,
-    var(--bg-midnight) 0%,
-    rgba(9, 13, 23, 0.45) 22%,
-    rgba(9, 13, 23, 0.62) 74%,
-    var(--bg-midnight) 100%
+    var(--bg-current) 0%,
+    var(--bg-current) 2.5%,
+    rgba(9, 13, 23, 0.45) 20%,
+    rgba(9, 13, 23, 0.62) 78%,
+    var(--bg-current) 97.5%,
+    var(--bg-current) 100%
   );
 }
 
@@ -993,18 +1378,18 @@ body.cinema-mode .audio-pill {
   width: 100%;
 }
 
-/* Awara Kale Floating Araliya Basin */
+/* Awara Kale Araliya Pair (Beneath the Araliya Tree + Floating Araliya Basin) */
 
-.araliya-basin-feature {
+.awarakale-araliya-pair {
   margin-top: clamp(58px, 7.5vw, 96px);
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
 }
 
-.basin-card {
-  max-width: 480px;
-  width: 100%;
-  text-align: center;
+.awarakale-araliya-pair .offset-down {
+  margin-top: clamp(0px, 5vw, 56px);
 }
 
 /* Portrait Feature (Chapter I) */
@@ -1017,6 +1402,72 @@ body.cinema-mode .audio-pill {
 
 .portrait-card {
   max-width: 440px;
+  width: 100%;
+  text-align: center;
+}
+
+/* Happy Pill & Living Moving Video Portrait */
+
+.happy-pill-section {
+  margin-top: clamp(68px, 9vw, 118px);
+}
+
+.happy-pill-quote {
+  margin-bottom: clamp(38px, 5vw, 60px);
+}
+
+.happy-pill-quote em {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.pill-icons {
+  font-style: normal;
+  font-size: 0.9em;
+}
+
+.video-frame {
+  position: relative;
+}
+
+.live-memory-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  max-height: 560px;
+  object-fit: cover;
+  background: #0b0d14;
+}
+
+.live-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(8, 10, 16, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(232, 195, 122, 0.42);
+  color: var(--gold);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+/* Wide Sunset Shore Feature (Chapter III) */
+
+.wide-shore-feature {
+  margin-top: clamp(56px, 7.5vw, 94px);
+  display: flex;
+  justify-content: center;
+}
+
+.wide-shore-card {
+  max-width: 760px;
   width: 100%;
   text-align: center;
 }
@@ -1073,10 +1524,10 @@ body.cinema-mode .audio-pill {
   margin-top: clamp(0px, 6vw, 76px);
 }
 
-.gifts-triptych {
+.gifts-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(22px, 3.2vw, 38px);
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(24px, 4vw, 44px);
   align-items: start;
 }
 
@@ -1148,6 +1599,23 @@ body.cinema-mode .audio-pill {
   font-family: var(--font-hand);
   font-size: 1.38rem;
   color: var(--ivory);
+}
+
+.chit-card--featured {
+  grid-column: 1 / -1;
+  max-width: 580px;
+  width: 100%;
+  margin: 8px auto 0;
+  border-color: rgba(232, 195, 122, 0.48);
+}
+
+.angel-answer-bridge {
+  margin-top: clamp(54px, 7vw, 86px);
+}
+
+.angel-answer-bridge em {
+  color: var(--gold);
+  font-style: italic;
 }
 
 /* Keepsake Lightbox Modal */
@@ -1432,6 +1900,279 @@ body.cinema-mode .audio-pill {
 }
 
 /* ==========================================================================
+   SECRET HIDDEN FINALE — HEART PORTAL, 3D COSMIC OCEAN & MY QUEEN VOW
+   ========================================================================== */
+
+.secret-universe {
+  display: none;
+  position: relative;
+  z-index: 10;
+}
+
+body.in-secret-world .secret-universe {
+  display: block;
+}
+
+/* Act II: Scroll-Driven Camera Dive Straight Into the Glowing Blue Earth -> Landing on Our Cliffside World */
+
+.earth-descent-track {
+  position: relative;
+  height: 210vh;
+  background: transparent;
+}
+
+.earth-descent-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  padding-bottom: clamp(32px, 6vh, 64px);
+  background: transparent;
+  pointer-events: none;
+}
+
+.earth-arrival-subtitle {
+  max-width: 780px;
+  padding: 14px 28px;
+  border-radius: 16px;
+  background: radial-gradient(ellipse at center, rgba(4, 7, 16, 0.62) 0%, transparent 76%);
+  text-align: center;
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(16px);
+  will-change: opacity, filter, transform;
+}
+
+.earth-arrival-subtitle .cosmic-headline {
+  margin-bottom: 0;
+  font-size: clamp(1.5rem, 3.1vw, 2.45rem);
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.96), 0 2px 10px rgba(0, 0, 0, 0.9);
+}
+
+/* Act II: 3D Z-Axis Cosmic Star-Ocean Memory Fly-Through (Transparent over continuous fixed cosmos) */
+
+.cosmic-voyage {
+  position: relative;
+  height: 1480vh;
+}
+
+.cosmic-voyage-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+
+.cosmos-whisper {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  padding: 0 24px;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.65rem, 3.6vw, 2.75rem);
+  line-height: 1.38;
+  color: var(--ivory);
+  text-shadow: 0 8px 40px rgba(0, 0, 0, 0.95), 0 0 28px rgba(232, 195, 122, 0.25);
+  pointer-events: none;
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(10px) scale(0.98);
+  transition: opacity 0.85s var(--ease-out-expo), filter 0.85s var(--ease-out-expo), transform 0.85s var(--ease-out-expo);
+}
+
+.cosmos-whisper.visible {
+  opacity: 1;
+  filter: blur(0px);
+  transform: translateY(0) scale(1);
+}
+
+.cosmos-whisper em {
+  color: var(--gold);
+}
+
+.cosmos-hud {
+  position: absolute;
+  bottom: 24px;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(232, 195, 122, 0.62);
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.cosmos-stage-3d {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  perspective: 1050px;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.cosmos-memory {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(205px, 21vw, 295px);
+  margin: 0;
+  padding: 10px 10px 15px;
+  border-radius: 9px;
+  background: rgba(8, 12, 24, 0.94);
+  border: 1px solid rgba(232, 195, 122, 0.42);
+  box-shadow:
+    0 26px 75px rgba(0, 0, 0, 0.88),
+    0 0 42px rgba(120, 170, 255, 0.18),
+    0 0 22px rgba(232, 195, 122, 0.14);
+  text-align: center;
+  opacity: 0;
+  will-change: transform, opacity, filter;
+}
+
+.cosmos-photo {
+  overflow: hidden;
+  border-radius: 5px;
+  aspect-ratio: 3 / 4;
+  max-height: 52vh;
+  background: #060913;
+}
+
+.cosmos-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+.cosmos-memory figcaption {
+  margin-top: 10px;
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  line-height: 1.24;
+  color: var(--gold);
+}
+
+.cosmos-memory--couple {
+  border-color: rgba(232, 195, 122, 0.78);
+  background: rgba(11, 14, 26, 0.96);
+  box-shadow:
+    0 30px 85px rgba(0, 0, 0, 0.9),
+    0 0 58px rgba(232, 195, 122, 0.32),
+    0 0 34px rgba(130, 175, 255, 0.24);
+}
+
+.cosmos-memory--finale {
+  width: clamp(230px, 24vw, 330px);
+  border-width: 1.5px;
+  border-color: var(--gold);
+}
+
+/* Act III: The Final Vow Appearing Right ON Our Forever World Painting (Couple Visible Beside Letter!) */
+
+.cosmic-sanctuary {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: clamp(60px, 8vh, 100px) clamp(20px, 6vw, 88px);
+  background: transparent;
+}
+
+.earth-letter-wrap {
+  width: min(100%, 540px);
+}
+
+.cosmic-headline {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(1.85rem, 4.1vw, 3.05rem);
+  line-height: 1.38;
+  color: var(--ivory);
+  margin-bottom: clamp(42px, 6vw, 68px);
+  text-shadow: 0 8px 36px rgba(0, 0, 0, 0.85);
+}
+
+.cosmic-headline em {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.queen-letter {
+  padding: clamp(28px, 4.2vw, 44px) clamp(22px, 4vw, 42px);
+  border-radius: 14px;
+  background: rgba(6, 10, 22, 0.62);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(232, 195, 122, 0.38);
+  box-shadow:
+    0 32px 90px rgba(0, 0, 0, 0.72),
+    0 0 50px rgba(232, 195, 122, 0.1);
+  text-align: left;
+}
+
+.queen-letter .letter-line {
+  font-size: clamp(1.08rem, 1.55vw, 1.28rem);
+  line-height: 1.62;
+  margin-bottom: 14px;
+}
+
+.queen-letter .letter-line em {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.queen-crown {
+  margin-top: 22px;
+  margin-bottom: 12px;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.85rem, 3.4vw, 2.65rem);
+  line-height: 1.18;
+  color: var(--ivory);
+}
+
+.queen-crown em {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.queen-crown span {
+  display: block;
+  margin-top: 6px;
+  font-size: clamp(1.22rem, 2vw, 1.6rem);
+  font-style: italic;
+  color: var(--cream);
+}
+
+.earth-replay-wrap {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(246, 240, 228, 0.12);
+}
+
+.cosmic-replay {
+  margin-top: 0;
+}
+
+/* ==========================================================================
    Scroll Reveal Transitions (Optical Rack Focus)
    ========================================================================== */
 
@@ -1461,9 +2202,10 @@ body.cinema-mode .audio-pill {
   .diptych-pair,
   .triptych,
   .awarakale-showcase,
+  .awarakale-araliya-pair,
   .lantern-moment,
   .hoodie-pair,
-  .gifts-triptych,
+  .gifts-grid,
   .chits-grid {
     grid-template-columns: 1fr;
   }
@@ -1483,6 +2225,7 @@ body.cinema-mode .audio-pill {
 
   .diptych-pair .offset-down,
   .awarakale-showcase .offset-down,
+  .awarakale-araliya-pair .offset-down,
   .triptych .featured-mid {
     margin-top: 0;
   }
@@ -1502,18 +2245,31 @@ body.cinema-mode .audio-pill {
   }
 
   .audio-btn,
-  .film-btn {
-    padding: 8px 12px;
-    font-size: 11px;
+  .film-btn,
+  .portal-back-pill {
+    padding: 8px 11px;
+    font-size: 10.5px;
   }
 
   .cursor-aura {
     display: none;
   }
+
+  .cosmos-memory {
+    width: min(68vw, 260px);
+  }
+
+  .cosmic-sanctuary {
+    justify-content: center;
+  }
+
+  .queen-letter {
+    text-align: center;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal, .cine-word, .subtitle-beat { opacity: 1; filter: none; transform: none; transition: none; }
-  .photo-frame img { transform: none; filter: none; transition: none; }
-  .gate-araliya-img { animation: none; }
+  .photo-frame img { transform: none; filter: none; transition: none; animation: none !important; }
+  .gate-araliya-img, .film-light-leak { animation: none; }
 }

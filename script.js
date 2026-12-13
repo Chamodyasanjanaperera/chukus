@@ -24,8 +24,32 @@
 
   const promiseBtn = document.getElementById('promiseBtn');
   const promiseBtnText = document.getElementById('promiseBtnText');
-  const postscript = document.getElementById('postscript');
   const replayTop = document.getElementById('replayTop');
+  const cosmicReplayTop = document.getElementById('cosmicReplayTop');
+  const portalBackPill = document.getElementById('portalBackPill');
+  const portalWarpOverlay = document.getElementById('portalWarpOverlay');
+  const heartDiveCutscene = document.getElementById('heartDiveCutscene');
+  const heartDiveStage = document.getElementById('heartDiveStage');
+  const heartApertureRim = document.getElementById('heartApertureRim');
+  const heartBeatAura = document.getElementById('heartBeatAura');
+
+  const secretUniverse = document.getElementById('secretUniverse');
+  const fixedCosmos = document.getElementById('fixedCosmos');
+  const fixedCosmosRealms = document.getElementById('fixedCosmosRealms');
+  const fixedCosmosVignette = document.getElementById('fixedCosmosVignette');
+  const earthEntryGlow = document.getElementById('earthEntryGlow');
+  const earthDescentTrack = document.getElementById('earthDescentTrack');
+  const earthArrivalSubtitle = document.getElementById('earthArrivalSubtitle');
+  const cosmicVoyage = document.getElementById('cosmicVoyage');
+  const cosmosStage3D = document.getElementById('cosmosStage3D');
+  const cosmosCanvas = document.getElementById('cosmosCanvas');
+  const cosmosWhisper = document.getElementById('cosmosWhisper');
+  const cosmosHud = document.getElementById('cosmosHud');
+  const cosmicRealm1 = document.getElementById('cosmicRealm1');
+  const cosmicRealm2 = document.getElementById('cosmicRealm2');
+  const cosmicRealm3 = document.getElementById('cosmicRealm3');
+  const cosmicRealm4 = document.getElementById('cosmicRealm4');
+  const cosmosMemories = Array.from(document.querySelectorAll('.cosmos-memory'));
 
   const lanternBtn = document.getElementById('lanternBtn');
   const lanternBtnText = document.getElementById('lanternBtnText');
@@ -70,6 +94,37 @@
         gain.connect(audioCtx.destination);
         osc.start(now + i * 0.11);
         osc.stop(now + i * 0.11 + 2.3);
+      });
+    } catch (_) {
+      // Ignore if audio context is unavailable
+    }
+  }
+
+  function playWarmHeartbeat() {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      const now = audioCtx.currentTime;
+      // Two gentle lub-dub heartbeat pulses
+      [0, 0.24, 0.85, 1.09].forEach((offset, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        const peakFreq = idx % 2 === 0 ? 78 : 66;
+        osc.frequency.setValueAtTime(peakFreq, now + offset);
+        osc.frequency.exponentialRampToValueAtTime(38, now + offset + 0.18);
+
+        gain.gain.setValueAtTime(0.0001, now + offset);
+        gain.gain.exponentialRampToValueAtTime(idx % 2 === 0 ? 0.14 : 0.1, now + offset + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.22);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + offset);
+        osc.stop(now + offset + 0.24);
       });
     } catch (_) {
       // Ignore if audio context is unavailable
@@ -556,12 +611,37 @@
   );
   revealEls.forEach((el) => revealObserver.observe(el));
 
+  // Smart Lazy-Load & Auto-Play-When-Visible for Living Portrait Videos (zero initial load cost!)
+  const liveVideos = document.querySelectorAll('.live-memory-video');
+  if (liveVideos.length) {
+    const videoObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const vid = entry.target;
+          if (entry.isIntersecting) {
+            if (!vid.src && vid.dataset.src) {
+              vid.src = vid.dataset.src;
+              vid.load();
+            }
+            const p = vid.play();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          } else if (!vid.paused) {
+            vid.pause();
+          }
+        });
+      },
+      { rootMargin: '260px 0px', threshold: 0.05 }
+    );
+    liveVideos.forEach((v) => videoObserver.observe(v));
+  }
+
   // Background color & dynamic film color-grading wash shifting by section theme
   const themeColors = {
     midnight: { bg: '#080a10', grade: 'rgba(62, 88, 160, 0.16)' },
     dusk: { bg: '#130e10', grade: 'rgba(218, 134, 62, 0.2)' },
     warm: { bg: '#120f0c', grade: 'rgba(214, 152, 92, 0.17)' },
     awarakale: { bg: '#090d17', grade: 'rgba(232, 184, 96, 0.2)' },
+    cosmic: { bg: '#040711', grade: 'rgba(88, 138, 245, 0.22)' },
   };
 
   const themedSections = document.querySelectorAll('[data-theme]');
@@ -589,8 +669,12 @@
   );
   themedSections.forEach((sec) => sectionObserver.observe(sec));
 
-  // Pinned "Movie Subtitle" Stages & GPU Parallax & Top Film Progress Bar
+  // Pinned "Movie Subtitle" Stages, Story Filaments, Optical Lens Depth & Top Film Progress Bar
   const parallaxEls = document.querySelectorAll('[data-parallax]');
+  const storyFilaments = Array.from(document.querySelectorAll('.story-filament'));
+  const opticalSceneBlocks = Array.from(
+    document.querySelectorAll('#story .scene:not(.scene-epilogue) .scene-inner')
+  );
   const pinnedStages = Array.from(document.querySelectorAll('.pinned-stage')).map((stage) => ({
     el: stage,
     bgImg: stage.querySelector('.pinned-bg img'),
@@ -619,6 +703,28 @@
       }
     });
 
+    // 2B. Scroll-drawn Golden Fate Threads connecting chapters
+    storyFilaments.forEach((fil) => {
+      const r = fil.getBoundingClientRect();
+      if (r.bottom > -40 && r.top < vh) {
+        const fillPct = Math.max(0, Math.min(100, ((vh * 0.82 - r.top) / (vh * 0.42)) * 100));
+        fil.style.setProperty('--filament-fill', `${fillPct.toFixed(1)}%`);
+      }
+    });
+
+    // 2C. 35mm Anamorphic Lens Exit Softening (scenes gently dim into shadow as they pass the top lens edge instead of scrolling off rigidly)
+    if (!prefersReducedMotion && !secretUnlocked) {
+      opticalSceneBlocks.forEach((blk) => {
+        const r = blk.getBoundingClientRect();
+        if (r.bottom < vh * 0.26 && r.bottom > -80) {
+          const exitP = Math.max(0.22, Math.min(1, r.bottom / (vh * 0.26)));
+          blk.style.opacity = exitP.toFixed(3);
+        } else if (blk.style.opacity && blk.style.opacity !== '1') {
+          blk.style.opacity = '1';
+        }
+      });
+    }
+
     // 3. Pinned Cinema Subtitle Stages (scroll-scrubbed crossfades + Ken Burns zoom)
     pinnedStages.forEach(({ el, bgImg, beats }) => {
       const rect = el.getBoundingClientRect();
@@ -639,6 +745,183 @@
         });
       }
     });
+
+    // 4. Hidden Finale Act I: Multi-Realm Galaxy Crossfade + Poetic Whispers + 3D Z-Axis Memory Voyage
+    if (secretUnlocked && fixedCosmos) {
+      fixedCosmos.style.opacity = '1';
+    }
+
+    if (secretUnlocked && cosmicVoyage && cosmosMemories.length) {
+      const rect = cosmicVoyage.getBoundingClientRect();
+      const scrollable = Math.max(1, rect.height - vh);
+
+      // Compute continuous voyage progress (clamped 0..1 so Realm 3 stays locked smoothly behind Act III Sanctuary!)
+      const p = Math.max(0, Math.min(1, -rect.top / scrollable));
+      cosmosWarpProgress = p;
+
+      // Compute Earth Descent Progress IMMEDIATELY as earthDescentTrack enters the bottom of the viewport (er.top < vh) — ZERO dead scroll gap!
+      let earthP = 0;
+      if (earthDescentTrack) {
+        const er = earthDescentTrack.getBoundingClientRect();
+        const totalSpan = Math.max(1, er.height);
+        earthP = Math.max(0, Math.min(1, (vh - er.top) / totalSpan));
+      }
+
+      if (cosmicRealm1 && cosmicRealm2 && cosmicRealm3 && cosmicRealm4) {
+        // Realm 1: Swirling Spiral Galaxies -> Realm 2: Starlit Araliya Ocean -> Realm 3: Golden Stardust River & Blue Earth -> Realm 4: Zoom INTO Earth to reveal Us on the Araliya Cliff!
+        const r1 = p < 0.28 ? 0.88 : Math.max(0, 0.88 * (1 - (p - 0.28) / 0.16));
+        let r2 = 0;
+        if (p > 0.24 && p <= 0.42) {
+          r2 = 0.88 * ((p - 0.24) / 0.18);
+        } else if (p > 0.42 && p <= 0.65) {
+          r2 = 0.88;
+        } else if (p > 0.65 && p < 0.81) {
+          r2 = 0.88 * (1 - (p - 0.65) / 0.16);
+        }
+
+        const baseR3 = p < 0.63 ? 0 : Math.min(0.92, 0.92 * ((p - 0.63) / 0.18));
+
+        // Exponential camera dive straight into the glowing blue Earth (51% 34%) during earthP (0 -> 0.62)!
+        const diveT = Math.max(0, Math.min(1, earthP / 0.62));
+        const earthZoomScale = (1 + Math.max(0, p - 0.63) * 0.14) * (1 + Math.pow(diveT, 2.25) * 9.5);
+        const r3FadeOut = earthP < 0.28 ? 1 : Math.max(0, 1 - (earthP - 0.28) / 0.34);
+        const finalR3 = baseR3 * r3FadeOut;
+
+        // Realm 4 (us-galaxy-world.jpg) emerges seamlessly out of Earth's golden dawn clouds inside the SAME fixed viewport (ZERO seams!)
+        const landT = earthP < 0.24 ? 0 : Math.min(1, (earthP - 0.24) / 0.38);
+        const cliffScale = 1.14 - landT * 0.14;
+
+        cosmicRealm1.style.opacity = r1.toFixed(3);
+        const galScale = 1.01 + p * 0.18;
+        const galRot = p * 5.5;
+        cosmicRealm1.style.transform = `scale(${galScale.toFixed(4)}) rotate(${galRot.toFixed(2)}deg)`;
+
+        cosmicRealm2.style.opacity = r2.toFixed(3);
+        cosmicRealm2.style.transform = `scale(${(1 + Math.max(0, p - 0.24) * 0.15).toFixed(4)})`;
+
+        cosmicRealm3.style.opacity = finalR3.toFixed(3);
+        cosmicRealm3.style.transform = `scale(${earthZoomScale.toFixed(4)})`;
+
+        cosmicRealm4.style.opacity = (landT * 0.98).toFixed(3);
+        cosmicRealm4.style.transform = `scale(${cliffScale.toFixed(4)})`;
+
+        // Golden sunrise atmospheric cloud entry flare right as camera passes through Earth's horizon
+        if (earthEntryGlow) {
+          let flare = 0;
+          if (earthP > 0.14 && earthP <= 0.4) {
+            flare = (earthP - 0.14) / 0.26;
+          } else if (earthP > 0.4 && earthP < 0.68) {
+            flare = 1 - (earthP - 0.4) / 0.28;
+          }
+          earthEntryGlow.style.opacity = (Math.max(0, Math.min(1, flare)) * 0.78).toFixed(3);
+        }
+
+        // Gently quiet down the space-warp canvas once landed on Earth so the cliffside painting glows crystal-clear
+        if (cosmosCanvas) {
+          const canvasAlpha = 1 - landT * 0.82;
+          cosmosCanvas.style.opacity = canvasAlpha.toFixed(3);
+        }
+        if (fixedCosmosVignette) {
+          fixedCosmosVignette.style.opacity = (1 - landT * 0.45).toFixed(3);
+        }
+
+        // Subtitle on Earth ("You are my whole world...") blooms once landed (earthP 0.56..0.92), then yields gracefully as the Queen Letter rises onto the right side of the painting!
+        if (earthArrivalSubtitle && earthDescentTrack) {
+          const er = earthDescentTrack.getBoundingClientRect();
+          let subAlpha = 0;
+          if (earthP > 0.52 && earthP <= 0.74) {
+            subAlpha = (earthP - 0.52) / 0.22;
+          } else if (earthP > 0.74) {
+            // Fade out cleanly as Act III letter scrolls onto the image
+            const exitT = er.bottom < vh ? Math.max(0, (er.bottom - vh * 0.55) / (vh * 0.45)) : 1;
+            subAlpha = exitT;
+          }
+          subAlpha = Math.max(0, Math.min(1, subAlpha));
+          earthArrivalSubtitle.style.opacity = subAlpha.toFixed(3);
+          earthArrivalSubtitle.style.filter = subAlpha < 0.96 ? `blur(${((1 - subAlpha) * 7).toFixed(1)}px)` : 'none';
+          earthArrivalSubtitle.style.transform = `translateY(${((1 - subAlpha) * 14).toFixed(1)}px)`;
+        }
+      }
+
+      if (rect.bottom > -vh && rect.top < vh * 1.5) {
+        // Cinematic Voiceover Whispers woven into the voyage
+        if (cosmosWhisper) {
+          let whisperHTML = '';
+          if (p > 0.008 && p < 0.065) {
+            whisperHTML = 'In every quiet corner of my heart… <em>there is only you.</em>';
+          } else if (p > 0.44 && p < 0.5) {
+            whisperHTML = 'Every smile, every playful glance —<br /><em>my whole universe is made of them.</em>';
+          } else if (p > 0.775 && p < 0.835) {
+            whisperHTML = 'And every single star led me home… <em>to us.</em>';
+          }
+
+          if (whisperHTML) {
+            if (cosmosWhisper.dataset.current !== whisperHTML) {
+              cosmosWhisper.innerHTML = whisperHTML;
+              cosmosWhisper.dataset.current = whisperHTML;
+            }
+            cosmosWhisper.classList.add('visible');
+          } else {
+            cosmosWhisper.classList.remove('visible');
+          }
+        }
+
+        // Dynamic HUD whisper
+        if (cosmosHud) {
+          const hudFade = p > 0.96 ? Math.max(0, 1 - (p - 0.96) / 0.04) : 1;
+          cosmosHud.style.opacity = hudFade.toFixed(2);
+          cosmosHud.innerHTML =
+            p < 0.78
+              ? '<span>Every star &amp; galaxy in my heart is you · Scroll deeper</span>'
+              : '<span>And every star of you led straight to us ♥</span>';
+        }
+
+        const total = cosmosMemories.length;
+        const isMobile = window.innerWidth < 860;
+        // Pack cards right up to 0.985 so Earth zoom begins IMMEDIATELY as the 22nd couple photo dissolves!
+        const usableEnd = 0.985;
+        const usableStart = 0.04;
+        const span = (usableEnd - usableStart) / total;
+
+        cosmosMemories.forEach((card, i) => {
+          const centerP = usableStart + (i + 0.5) * span;
+          const halfWindow = span * 1.38;
+          const rel = (p - centerP) / halfWindow; // -1 (deep galaxy) -> 0 (sharp focus) -> +1 (dissolve past)
+
+          if (rel < -1.12 || rel > 1.02) {
+            card.style.opacity = '0';
+            card.style.filter = 'blur(0px)';
+            card.style.transform = 'translate3d(-50%, -50%, -1200px)';
+            return;
+          }
+
+          const rawX = parseFloat(card.dataset.x || '0');
+          const rawY = parseFloat(card.dataset.y || '0');
+          const offsetX = isMobile ? rawX * 0.28 : rawX;
+          const offsetY = isMobile ? rawY * 0.42 : rawY;
+
+          // Cap forward Z at +165px so cards NEVER clip the top or bottom of the viewport!
+          const z = rel < 0 ? rel * 1050 : rel * 165;
+          const tiltY = isMobile || rawX === 0 ? 0 : (rawX < 0 ? 8 : -8) * (1 - Math.min(1, Math.abs(rel) * 0.5));
+
+          let alpha = 1;
+          let blurPx = 0;
+          if (rel < -0.32) {
+            const tIn = (-rel - 0.32) / 0.76;
+            alpha = Math.max(0, 1 - tIn);
+            blurPx = tIn * 7;
+          } else if (rel > 0.36) {
+            const tOut = (rel - 0.36) / 0.62;
+            alpha = Math.max(0, 1 - tOut);
+            blurPx = tOut * 8;
+          }
+
+          card.style.opacity = alpha.toFixed(3);
+          card.style.filter = blurPx > 0.15 ? `blur(${blurPx.toFixed(1)}px)` : 'none';
+          card.style.transform = `translate3d(calc(-50% + ${offsetX}vw), calc(-50% + ${offsetY}vh), ${z.toFixed(1)}px) rotateY(${tiltY.toFixed(2)}deg)`;
+        });
+      }
+    }
   }
 
   // Weightless Inertial Smooth-Scroll Camera + "Watch Film" Auto-Play Engine
@@ -649,6 +932,165 @@
   let smoothScrollCurrent = window.scrollY;
   let isSmoothAnimating = false;
   let watchFilmActive = false;
+  let currentFilmSpeed = 1.0;
+  let secretUnlocked = false;
+  let cosmosWarpProgress = 0;
+  let heartBreachWarpBoost = 0;
+
+  /* ========================================================================
+     5B. 3D WARP STARFIELD, GOLDEN STARDUST RIVER & SHOOTING STARS CANVAS
+     ======================================================================== */
+  const cCtx = cosmosCanvas ? cosmosCanvas.getContext('2d') : null;
+  const warpStars = [];
+  const riverParticles = [];
+  const shootingStars = [];
+
+  function initCosmosCanvas() {
+    if (!cosmosCanvas || !cCtx) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cosmosCanvas.width = window.innerWidth * dpr;
+    cosmosCanvas.height = window.innerHeight * dpr;
+    cCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    if (!warpStars.length) {
+      for (let i = 0; i < 190; i++) {
+        const rand = Math.random();
+        warpStars.push({
+          x: (Math.random() - 0.5) * 2600,
+          y: (Math.random() - 0.5) * 1700,
+          z: Math.random() * 1200 + 40,
+          size: 0.65 + Math.random() * 1.85,
+          tint: rand > 0.7 ? 'gold' : rand > 0.42 ? 'blue' : 'violet',
+        });
+      }
+      // Flowing Golden Stardust River particles streaming along a winding cosmic ribbon
+      for (let i = 0; i < 95; i++) {
+        riverParticles.push({
+          t: Math.random(),
+          speed: 0.0009 + Math.random() * 0.0016,
+          spread: (Math.random() - 0.5) * 2,
+          size: 0.9 + Math.random() * 2.3,
+          twinkle: Math.random() * Math.PI * 2,
+        });
+      }
+    }
+  }
+  initCosmosCanvas();
+  window.addEventListener('resize', initCosmosCanvas);
+
+  let lastWarpProgress = 0;
+  function renderCosmosCanvas(t) {
+    if (secretUnlocked && cosmosCanvas && cCtx && fixedCosmos) {
+      const cosmosVisible = parseFloat(fixedCosmos.style.opacity || '0') > 0.04;
+      if (cosmosVisible) {
+        const cw = window.innerWidth;
+        const ch = window.innerHeight;
+        cCtx.clearRect(0, 0, cw, ch);
+
+        const deltaWarp = (cosmosWarpProgress - lastWarpProgress) * 3800;
+        lastWarpProgress = cosmosWarpProgress;
+        heartBreachWarpBoost *= 0.955;
+        const baseDrift = 0.85 + heartBreachWarpBoost + Math.max(-22, Math.min(34, deltaWarp));
+        const streakLen = Math.min(24, Math.abs(baseDrift) * 0.55);
+
+        // 1. 3D Warp Starfield (gold, sapphire-blue & soft-violet nebula stars with hyperspace streaks)
+        for (const s of warpStars) {
+          s.z -= baseDrift;
+          if (s.z <= 22) s.z += 1200;
+          if (s.z > 1240) s.z -= 1200;
+
+          const k = 430 / s.z;
+          const sx = cw / 2 + s.x * k;
+          const sy = ch * 0.46 + s.y * k;
+          if (sx < -30 || sx > cw + 30 || sy < -30 || sy > ch + 30) continue;
+
+          const alpha = Math.min(0.96, (1 - s.z / 1240) * 1.18);
+          const r = s.size * Math.min(2.4, k * 0.88);
+          const rgb =
+            s.tint === 'gold'
+              ? '246, 208, 132'
+              : s.tint === 'blue'
+              ? '185, 220, 255'
+              : '220, 188, 255';
+
+          if (streakLen > 2.2) {
+            const kPrev = 430 / Math.min(1260, s.z + streakLen * 3.2);
+            const px = cw / 2 + s.x * kPrev;
+            const py = ch * 0.46 + s.y * kPrev;
+            cCtx.beginPath();
+            cCtx.moveTo(px, py);
+            cCtx.lineTo(sx, sy);
+            cCtx.strokeStyle = `rgba(${rgb}, ${(alpha * 0.55).toFixed(3)})`;
+            cCtx.lineWidth = Math.max(0.8, r * 0.75);
+            cCtx.stroke();
+          }
+
+          cCtx.beginPath();
+          cCtx.arc(sx, sy, r, 0, Math.PI * 2);
+          cCtx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+          cCtx.fill();
+        }
+
+        // 2. Flowing Golden Stardust River winding across the lower cosmic ocean toward the horizon
+        for (const rp of riverParticles) {
+          rp.t += rp.speed + Math.max(0, deltaWarp) * 0.00012;
+          if (rp.t > 1) rp.t -= 1;
+
+          // Perspective depth: rp.t = 0 (foreground bottom) -> 1 (horizon center)
+          const depth = 1 - rp.t;
+          const py = ch * (0.5 + depth * 0.52);
+          const curveCenter = cw * 0.5 + Math.sin(depth * 4.4 + t * 0.0004) * (cw * 0.22 * depth);
+          const ribbonWidth = (16 + cw * 0.16 * depth) * rp.spread;
+          const px = curveCenter + ribbonWidth;
+
+          const shimmer = 0.45 + 0.55 * Math.sin(t * 0.003 + rp.twinkle);
+          const pAlpha = Math.sin(rp.t * Math.PI) * 0.72 * shimmer;
+          const pRadius = rp.size * (0.45 + depth * 1.15);
+
+          cCtx.beginPath();
+          cCtx.arc(px, py, pRadius, 0, Math.PI * 2);
+          cCtx.fillStyle = `rgba(248, 208, 122, ${pAlpha.toFixed(3)})`;
+          cCtx.fill();
+        }
+
+        // 3. Occasional Celestial Shooting Stars across the upper galaxy sky
+        if (shootingStars.length < 2 && Math.random() < 0.014) {
+          const fromLeft = Math.random() > 0.5;
+          shootingStars.push({
+            x: fromLeft ? cw * (0.08 + Math.random() * 0.35) : cw * (0.55 + Math.random() * 0.38),
+            y: ch * (0.06 + Math.random() * 0.28),
+            vx: (fromLeft ? 1 : -1) * (5.5 + Math.random() * 4.5),
+            vy: 1.8 + Math.random() * 2.4,
+            life: 1,
+          });
+        }
+
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const st = shootingStars[i];
+          st.x += st.vx;
+          st.y += st.vy;
+          st.life -= 0.022;
+          if (st.life <= 0) {
+            shootingStars.splice(i, 1);
+            continue;
+          }
+          const tailX = st.x - st.vx * 8.5;
+          const tailY = st.y - st.vy * 8.5;
+          const grad = cCtx.createLinearGradient(st.x, st.y, tailX, tailY);
+          grad.addColorStop(0, `rgba(255, 244, 214, ${st.life.toFixed(3)})`);
+          grad.addColorStop(1, 'rgba(160, 205, 255, 0)');
+          cCtx.beginPath();
+          cCtx.moveTo(st.x, st.y);
+          cCtx.lineTo(tailX, tailY);
+          cCtx.strokeStyle = grad;
+          cCtx.lineWidth = 1.7;
+          cCtx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(renderCosmosCanvas);
+  }
+  requestAnimationFrame(renderCosmosCanvas);
 
   function setWatchFilmState(active) {
     watchFilmActive = active;
@@ -735,17 +1177,59 @@
 
   // Master 60fps Cinema Loop (Smooth Camera + Watch Film Auto-Glide + Cursor Aura)
   function runCinemaLoop() {
-    // 1. Update cursor lantern glow
+    // 1. Update cursor lantern glow + subtle 3D space camera sway
     if (cursorAura) {
       auraX += (targetAuraX - auraX) * 0.1;
       auraY += (targetAuraY - auraY) * 0.1;
       cursorAura.style.transform = `translate3d(${auraX.toFixed(1)}px, ${auraY.toFixed(1)}px, 0)`;
+
+      if (secretUnlocked && hasFinePointer) {
+        const normX = (auraX / Math.max(1, W) - 0.5) * 2; // -1..1
+        const normY = (auraY / Math.max(1, H) - 0.5) * 2; // -1..1
+        if (fixedCosmosRealms) {
+          fixedCosmosRealms.style.transform = `translate3d(${(-normX * 14).toFixed(1)}px, ${(-normY * 10).toFixed(1)}px, 0)`;
+        }
+        if (cosmosStage3D) {
+          cosmosStage3D.style.transform = `translate3d(${(normX * 10).toFixed(1)}px, ${(normY * 7).toFixed(1)}px, 0)`;
+        }
+      }
     }
 
-    // 2. Watch Film auto-glide
+    // 2. Watch Film auto-glide with smart scene-aware cinema pacing
     if (watchFilmActive && storyStarted && (!chitModal || !chitModal.classList.contains('open'))) {
-      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      smoothScrollCurrent += 0.95; // calm ~57px/sec film reading pace
+      const vh = window.innerHeight;
+      let targetSpeed = 1.0; // default calm reading pace (~60px/sec)
+
+      // Slightly smoother subtitle pacing inside 3-beat pinned stages
+      for (const st of pinnedStages) {
+        const r = st.el.getBoundingClientRect();
+        if (r.top <= 0 && r.bottom >= vh) {
+          targetSpeed = 1.2;
+          break;
+        }
+      }
+
+      // Relaxed dreamy glide across Cosmic Ocean & smooth camera dive into Earth
+      if (secretUnlocked) {
+        if (cosmicVoyage) {
+          const cr = cosmicVoyage.getBoundingClientRect();
+          if (cr.top <= 0 && cr.bottom >= vh * 0.85) {
+            targetSpeed = 1.85;
+          }
+        }
+        if (earthDescentTrack) {
+          const er = earthDescentTrack.getBoundingClientRect();
+          if (er.top <= 0 && er.bottom >= vh * 0.85) {
+            targetSpeed = 1.5;
+          }
+        }
+      }
+
+      // Smoothly ease camera speed so transitions never feel abrupt
+      currentFilmSpeed += (targetSpeed - currentFilmSpeed) * 0.045;
+
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - vh);
+      smoothScrollCurrent += currentFilmSpeed;
       smoothScrollTarget = smoothScrollCurrent;
 
       if (smoothScrollCurrent >= maxScroll - 2) {
@@ -842,24 +1326,241 @@
   });
 
   /* ========================================================================
-     7. EPILOGUE — FOREVER & A DAY INTERACTIVE PROMISE
+     7. EPILOGUE — PHYSICAL PASS-THROUGH HEART PORTAL INTO THE UNIVERSE
+        (Opens a real starry aperture INSIDE his chest & flies camera THROUGH it!)
      ======================================================================== */
-  promiseBtn.addEventListener('click', (e) => {
+  let isWarping = false;
+
+  function computeHeartScreenPos() {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const imgAspect = 16 / 9;
+    const viewAspect = vw / Math.max(1, vh);
+    let renderW, renderH, offsetX, offsetY;
+    if (viewAspect > imgAspect) {
+      renderW = vw;
+      renderH = vw / imgAspect;
+      offsetX = 0;
+      offsetY = (vh - renderH) / 2;
+    } else {
+      renderH = vh;
+      renderW = vh * imgAspect;
+      offsetX = (vw - renderW) / 2;
+      offsetY = 0;
+    }
+    const hx = offsetX + renderW * 0.455;
+    const hy = offsetY + renderH * 0.85;
+    if (heartDiveCutscene) {
+      heartDiveCutscene.style.setProperty('--heart-x', `${hx.toFixed(1)}px`);
+      heartDiveCutscene.style.setProperty('--heart-y', `${hy.toFixed(1)}px`);
+    }
+    // Distance from his heart to the farthest screen corner so the aperture clears 100% of the monitor
+    const maxCornerDist = Math.max(
+      Math.hypot(hx, hy),
+      Math.hypot(vw - hx, hy),
+      Math.hypot(hx, vh - hy),
+      Math.hypot(vw - hx, vh - hy)
+    );
+    return { hx, hy, maxCornerDist };
+  }
+
+  function setHeartAperture(innerPx, featherPx) {
+    if (!heartDiveCutscene) return;
+    heartDiveCutscene.style.setProperty('--hole-inner', `${innerPx.toFixed(1)}px`);
+    heartDiveCutscene.style.setProperty('--hole-outer', `${(innerPx + featherPx).toFixed(1)}px`);
+    if (heartApertureRim) {
+      if (innerPx > 1) {
+        const fadeOut = innerPx > 650 ? Math.max(0, 1 - (innerPx - 650) / 380) : 1;
+        heartApertureRim.style.opacity = (0.95 * fadeOut).toFixed(3);
+      } else {
+        heartApertureRim.style.opacity = '0';
+      }
+    }
+  }
+
+  function enterPortalWorld(originX, originY) {
+    if (isWarping || secretUnlocked) return;
+    isWarping = true;
+    if (watchFilmActive) setWatchFilmState(false);
+
+    spawnPetalBurst(originX, originY, 32);
+    playSoftChime([523.25, 659.25, 783.99]);
+
+    if (!heartDiveCutscene) return;
+    const { maxCornerDist } = computeHeartDiveAndReset();
+
+    function computeHeartDiveAndReset() {
+      const geom = computeHeartScreenPos();
+      heartDiveCutscene.classList.remove('pulsing', 'caption-on');
+      setHeartAperture(0, 0);
+      if (heartBeatAura) heartBeatAura.style.opacity = '';
+      if (heartDiveStage) {
+        heartDiveStage.style.transform = 'scale(1)';
+      }
+      return geom;
+    }
+
+    // Step 1 (0ms -> 800ms): Smooth velvet dissolve onto the widescreen Awara Kale couple portrait
+    body.classList.add('is-dissolving');
+    heartDiveCutscene.classList.add('visible', 'caption-on');
+
+    // Step 2 (820ms): Mount the live 3D Universe RIGHT BEHIND his chest + pulse two heartbeats!
+    setTimeout(() => {
+      secretUnlocked = true;
+      isSmoothAnimating = false;
+      body.classList.add('in-secret-world');
+      body.classList.remove('is-dissolving');
+      if (secretUniverse) secretUniverse.setAttribute('aria-hidden', 'false');
+      if (fixedCosmos) {
+        fixedCosmos.style.opacity = '1';
+        fixedCosmos.style.transform = 'scale(0.84)';
+      }
+
+      window.scrollTo(0, 0);
+      smoothScrollCurrent = 0;
+      smoothScrollTarget = 0;
+
+      if (secretUniverse) {
+        secretUniverse.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+      }
+      if (cosmicVoyage) sectionObserver.observe(cosmicVoyage);
+      if (earthDescentTrack) sectionObserver.observe(earthDescentTrack);
+      const sanctuary = document.getElementById('cosmicSanctuary');
+      if (sanctuary) sectionObserver.observe(sanctuary);
+
+      document.documentElement.style.setProperty('--bg-current', '#040711');
+      document.documentElement.style.setProperty('--grade-color', 'rgba(88, 138, 245, 0.22)');
+      updateScrollChoreography();
+
+      heartDiveCutscene.classList.add('pulsing');
+      playWarmHeartbeat();
+    }, 820);
+
+    // Step 3 (1680ms — on the 2nd heartbeat): His heart gently opens into a glowing starry window (you see the real moving galaxy shining INSIDE his chest!)
+    setTimeout(() => {
+      const peekStart = performance.now();
+      const peekDur = 620;
+      function animateHeartPeek(now) {
+        const t = Math.min(1, (now - peekStart) / peekDur);
+        const ease = 1 - Math.pow(1 - t, 3);
+        setHeartAperture(ease * 34, 24 + ease * 32);
+        if (t < 1) requestAnimationFrame(animateHeartPeek);
+      }
+      requestAnimationFrame(animateHeartPeek);
+    }, 1680);
+
+    // Step 4 (2360ms -> 4360ms): 60fps Physical Pass-Through Flight STRAIGHT THROUGH the open starry aperture in his chest into the live 3D Universe!
+    setTimeout(() => {
+      heartDiveCutscene.classList.remove('caption-on');
+      if (heartBeatAura) heartBeatAura.style.opacity = '0';
+      playSoftChime([659.25, 783.99, 987.77, 1318.51]);
+      heartBreachWarpBoost = 28; // 3D stars rush out through his open heart past the camera!
+
+      const diveStart = performance.now();
+      const diveDur = 2000;
+
+      function animatePassThrough(now) {
+        const rawT = Math.min(1, (now - diveStart) / diveDur);
+        // Smooth exponential cinema dolly acceleration (slow start -> exhilarating pass-through!)
+        const easeInOut =
+          rawT < 0.5 ? 4 * rawT * rawT * rawT : 1 - Math.pow(-2 * rawT + 2, 3) / 2;
+        const expT = Math.pow(rawT, 2.35);
+
+        // Portrait zooms forward around his heart while the starry window in his chest expands past all 4 edges of the screen!
+        const stageScale = 1 + expT * 12.5;
+        const holeInner = 34 + expT * (maxCornerDist * 1.28);
+        const holeFeather = 56 + expT * 220;
+
+        if (heartDiveStage) {
+          heartDiveStage.style.transform = `scale(${stageScale.toFixed(3)})`;
+        }
+        setHeartAperture(holeInner, holeFeather);
+
+        // Universe behind his heart smoothly expands from 0.84 -> 1.0 in coupled 3D parallax!
+        if (fixedCosmos) {
+          const cosmosScale = 0.84 + easeInOut * 0.16;
+          fixedCosmos.style.transform = cosmosScale >= 0.999 ? '' : `scale(${cosmosScale.toFixed(4)})`;
+        }
+
+        if (rawT < 1) {
+          requestAnimationFrame(animatePassThrough);
+        } else {
+          // Camera is now 100% inside the universe — hide overlay instantly (already 100% masked clear) BEFORE resetting aperture so the portrait never pops back!
+          heartDiveCutscene.style.transition = 'none';
+          heartDiveCutscene.classList.remove('visible', 'pulsing');
+          void heartDiveCutscene.offsetWidth;
+          setHeartAperture(0, 0);
+          if (heartDiveStage) heartDiveStage.style.transform = 'scale(1)';
+          if (fixedCosmos) fixedCosmos.style.transform = '';
+          requestAnimationFrame(() => {
+            heartDiveCutscene.style.transition = '';
+          });
+          isWarping = false;
+        }
+      }
+      requestAnimationFrame(animatePassThrough);
+    }, 2360);
+  }
+
+  function exitPortalWorld(scrollToTopOfStory = false) {
+    if (isWarping || !secretUnlocked) return;
+    isWarping = true;
+    if (watchFilmActive) setWatchFilmState(false);
+
+    playSoftChime([783.99, 659.25, 523.25]);
+    body.classList.add('is-dissolving');
+
+    if (portalWarpOverlay) {
+      portalWarpOverlay.classList.remove('fading-out');
+      void portalWarpOverlay.offsetWidth;
+      portalWarpOverlay.classList.add('fading-in');
+    }
+
+    setTimeout(() => {
+      secretUnlocked = false;
+      isSmoothAnimating = false;
+      body.classList.remove('in-secret-world');
+      body.classList.remove('is-dissolving');
+      if (secretUniverse) secretUniverse.setAttribute('aria-hidden', 'true');
+      if (fixedCosmos) fixedCosmos.style.opacity = '0';
+
+      const epilogueEl = document.getElementById('epilogue');
+      const targetY =
+        scrollToTopOfStory || !epilogueEl
+          ? 0
+          : Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+      window.scrollTo(0, targetY);
+      smoothScrollCurrent = targetY;
+      smoothScrollTarget = targetY;
+      document.documentElement.style.setProperty('--bg-current', '#080a10');
+      updateScrollChoreography();
+
+      if (portalWarpOverlay) {
+        portalWarpOverlay.classList.remove('fading-in');
+        portalWarpOverlay.classList.add('fading-out');
+      }
+    }, 1020);
+
+    setTimeout(() => {
+      if (portalWarpOverlay) {
+        portalWarpOverlay.classList.remove('fading-out');
+      }
+      isWarping = false;
+    }, 2350);
+  }
+
+  promiseBtn.addEventListener('click', () => {
     const rect = promiseBtn.getBoundingClientRect();
     const cx = rect.left + rect.width / 2;
     const cy = rect.top + rect.height / 2;
 
     promiseBtn.classList.add('bloomed');
-    promiseBtnText.textContent = 'Forever & a day, Chukus';
-    postscript.classList.add('open');
-
-    playSoftChime([523.25, 659.25, 783.99, 987.77, 1046.5]);
-    spawnPetalBurst(cx, cy, 48);
-    setTimeout(() => spawnPetalBurst(W * 0.3, H * 0.45, 22), 260);
-    setTimeout(() => spawnPetalBurst(W * 0.7, H * 0.45, 22), 460);
+    promiseBtnText.textContent = 'Enter Our Forever World ✦';
+    enterPortalWorld(cx, cy);
   });
 
-  replayTop.addEventListener('click', () => {
+  function scrollBackToTop() {
     if (watchFilmActive) setWatchFilmState(false);
     smoothScrollTarget = 0;
     if (!hasFinePointer || prefersReducedMotion) {
@@ -867,5 +1568,9 @@
     } else {
       isSmoothAnimating = true;
     }
-  });
+  }
+
+  replayTop.addEventListener('click', scrollBackToTop);
+  if (portalBackPill) portalBackPill.addEventListener('click', () => exitPortalWorld(false));
+  if (cosmicReplayTop) cosmicReplayTop.addEventListener('click', () => exitPortalWorld(true));
 })();

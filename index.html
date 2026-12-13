@@ -8,17 +8,48 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=19" />
 </head>
 <body class="gate-locked">
   <!-- Ambient Scene Color-Grading Wash & Warm Lantern Cursor Aura -->
   <div class="color-grade-wash" id="colorGradeWash" aria-hidden="true"></div>
   <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
 
+  <!-- Continuous Fixed Cosmic Universe Backdrop (All 4 Realms in ONE Fixed Viewport = 100% Zero Seams!) -->
+  <div class="fixed-cosmos" id="fixedCosmos" aria-hidden="true">
+    <div class="fixed-cosmos-realms" id="fixedCosmosRealms">
+      <img class="cosmic-realm" id="cosmicRealm1" src="assets/art/galaxy-spirals.jpg" alt="" />
+      <img class="cosmic-realm" id="cosmicRealm2" src="assets/art/cosmic-ocean.jpg" alt="" />
+      <img class="cosmic-realm" id="cosmicRealm3" src="assets/art/golden-river-planet.jpg" alt="" />
+      <img class="cosmic-realm" id="cosmicRealm4" src="assets/art/us-galaxy-world.jpg" alt="" />
+    </div>
+    <div class="earth-entry-glow" id="earthEntryGlow"></div>
+    <canvas id="cosmosCanvas" class="cosmos-canvas"></canvas>
+    <div class="fixed-cosmos-vignette" id="fixedCosmosVignette"></div>
+  </div>
+
+  <!-- Physical Pass-Through Heart Portal Cutscene (Opens a real starry aperture INSIDE his heart & flies camera straight THROUGH it into the live 3D universe!) -->
+  <div class="heart-dive-cutscene" id="heartDiveCutscene" aria-hidden="true">
+    <div class="heart-dive-stage" id="heartDiveStage">
+      <img src="assets/art/awarakale-heart-portal.jpg" alt="Tutu and Chukus under the fairy lights with golden starlight glowing inside his heart" />
+      <div class="heart-beat-aura" id="heartBeatAura"></div>
+    </div>
+    <div class="heart-aperture-rim" id="heartApertureRim"></div>
+    <div class="heart-dive-caption" id="heartDiveCaption">
+      <p>Come see the universe that lives inside my heart…</p>
+    </div>
+  </div>
+
+  <!-- Pure 35mm Velvet-Starlight Cinema Dissolve Curtain (Used when returning back to main story) -->
+  <div class="cinema-dissolve-curtain" id="portalWarpOverlay" aria-hidden="true">
+    <div class="cinema-dissolve-glow"></div>
+  </div>
+
   <!-- Ambient Background Canvas (drifting golden light motes & Araliya petals) -->
   <canvas id="atmosphere" aria-hidden="true"></canvas>
 
-  <!-- Subtle film grain, vignette, widescreen cinema curtains & top film progress bar -->
+  <!-- Subtle film grain, anamorphic 35mm light leak, vignette, widescreen curtains & top film bar -->
+  <div class="film-light-leak" aria-hidden="true"></div>
   <div class="grain-overlay" aria-hidden="true"></div>
   <div class="vignette-overlay" aria-hidden="true"></div>
   <div class="cinema-bar cinema-bar-top" aria-hidden="true"></div>
@@ -30,8 +61,11 @@
   <!-- Background Soundtrack -->
   <audio id="soundtrack" src="assets/audio/soundtrack.m4a" preload="auto" loop></audio>
 
-  <!-- Floating Top Cinema Controls (Watch Film + Music Pill) -->
+  <!-- Floating Top Cinema Controls (Back from Portal + Watch Film + Music Pill) -->
   <div class="audio-pill" id="audioPill" aria-label="Film and soundtrack controls">
+    <button class="portal-back-pill" id="portalBackPill" type="button" aria-label="Return from portal to main story">
+      <span>← Our Story</span>
+    </button>
     <button class="film-btn" id="watchFilmBtn" type="button" aria-label="Auto-play story like a movie">
       <span class="film-icon" id="watchFilmIcon" aria-hidden="true">▸</span>
       <span id="watchFilmLabel">Watch Film</span>
@@ -164,6 +198,7 @@
           </figure>
         </div>
       </div>
+      <div class="story-filament" aria-hidden="true"><span></span></div>
     </section>
 
     <!-- =======================================================
@@ -207,10 +242,42 @@
         <div class="portrait-feature reveal">
           <figure class="photo-card portrait-card reveal" data-parallax="0.04">
             <div class="photo-frame">
-              <img src="assets/photos/chukus-portrait.jpg" alt="Chathumi smiling softly in a black off-shoulder top" loading="lazy" />
+              <img src="assets/photos/chukus-portrait.jpg" alt="Chathumi smiling softly in a black off-shoulder top" loading="lazy" decoding="async" />
             </div>
             <figcaption class="hand-note">the eyes I fall for all over again, every single day</figcaption>
           </figure>
+        </div>
+
+        <div class="happy-pill-section">
+          <p class="prose-center happy-pill-quote reveal">
+            You called me your <em>Happy Pill</em> <span class="pill-icons" aria-label="heart and pill">♥ 💊</span> —<br />
+            when really, you have been my calm, my smile, and my happiness every single day.
+          </p>
+
+          <div class="diptych-pair happy-pill-pair">
+            <figure class="photo-card reveal" data-parallax="0.04">
+              <div class="photo-frame glow-gold">
+                <img src="assets/photos/happy-pill-mirror.jpg" alt="Chathumi in her cream dress in a warm mirror reflection — Just me and my Happy Pill" loading="lazy" decoding="async" />
+              </div>
+              <figcaption class="hand-note">“Just me and my ♥ 💊” — forever proud to be yours</figcaption>
+            </figure>
+
+            <figure class="photo-card offset-down reveal" data-parallax="-0.04">
+              <div class="photo-frame video-frame glow-gold">
+                <video
+                  class="live-memory-video"
+                  data-src="assets/video/chukus-live.mp4"
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  aria-label="A short living video portrait of Chathumi smiling playfully"
+                ></video>
+                <span class="live-badge">✦ Living Memory</span>
+              </div>
+              <figcaption class="hand-note">a little moving piece of your smile I never get tired of watching</figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>
@@ -271,12 +338,12 @@
     </section>
 
     <!-- =======================================================
-         PINNED CINEMA STAGE 2 — TWILIGHT SHORELINE
+         PINNED CINEMA STAGE 2 — HER REAL ENHANCED SUNSET SHORELINE
          ======================================================= -->
-    <section class="pinned-stage" data-theme="warm" aria-label="Twilight shoreline interlude">
+    <section class="pinned-stage pinned-stage--beach" data-theme="warm" aria-label="Twilight shoreline interlude">
       <div class="pinned-frame">
         <div class="pinned-bg">
-          <img src="assets/art/beach-twilight.jpg" alt="" />
+          <img src="assets/art/chukus-beach-hero.jpg" alt="Chathumi standing barefoot in the foaming evening waves beneath a golden twilight sunset" />
         </div>
         <div class="pinned-scrim"></div>
         <div class="pinned-subtitles">
@@ -321,13 +388,23 @@
 
             <figure class="photo-card inset reveal" data-parallax="-0.04">
               <div class="photo-frame">
-                <img src="assets/photos/by-your-side.jpg" alt="Walking together on the grass, holding her close and carrying her bag" loading="lazy" />
+                <img src="assets/photos/by-your-side.jpg" alt="Walking together on the grass, holding her close and carrying her bag" loading="lazy" decoding="async" />
               </div>
               <figcaption class="hand-note">holding you close &amp; carrying your bag, always</figcaption>
             </figure>
           </div>
         </div>
+
+        <div class="wide-shore-feature reveal">
+          <figure class="photo-card wide-shore-card reveal" data-parallax="0.04">
+            <div class="photo-frame">
+              <img src="assets/photos/beach-silhouette-wide.jpg" alt="Chathumi walking barefoot along the golden sunset ocean shoreline" loading="lazy" decoding="async" />
+            </div>
+            <figcaption class="hand-note">watching you walk along the evening waves — peaceful, beautiful, unforgettable</figcaption>
+          </figure>
+        </div>
       </div>
+      <div class="story-filament" aria-hidden="true"><span></span></div>
     </section>
 
     <!-- =======================================================
@@ -341,15 +418,15 @@
         </header>
 
         <p class="prose-center reveal">
-          Dark cinema halls, spinning carnival lights, warm city streets at night — every ordinary evening turns into a favorite story simply because you’re the one laughing beside me.
+          An evening watching <em>Ramayana</em> together — a movie I had waited so long to see, yet having you beside me made it ten times more special. Spinning carnival lights at night, and even the evenings we were miles apart — like your family trip to <em>Jaffna</em>, when just one photo of your smile under the streetlamps was enough to make my whole night.
         </p>
 
         <div class="triptych">
           <figure class="photo-card reveal" data-parallax="0.04">
             <div class="photo-frame">
-              <img src="assets/photos/cinema-date.jpg" alt="Together in the purple glow of a movie theater" loading="lazy" />
+              <img src="assets/photos/cinema-date.jpg" alt="Together in the purple glow of the cinema watching Ramayana" loading="lazy" />
             </div>
-            <figcaption class="hand-note">movie nights in the dark</figcaption>
+            <figcaption class="hand-note">watching Ramayana — waited so long for it, made unforgettable because of you</figcaption>
           </figure>
 
           <figure class="photo-card featured-mid reveal" data-parallax="-0.05">
@@ -361,12 +438,13 @@
 
           <figure class="photo-card reveal" data-parallax="0.04">
             <div class="photo-frame">
-              <img src="assets/photos/night-walk.jpg" alt="Chathumi smiling softly on a warm-lit street at night" loading="lazy" />
+              <img src="assets/photos/night-walk.jpg" alt="Chathumi smiling softly under streetlamps on her family trip to Jaffna" loading="lazy" />
             </div>
-            <figcaption class="hand-note">the prettiest smile under streetlamps</figcaption>
+            <figcaption class="hand-note">your family trip to Jaffna — miles away, yet your smile made my whole night</figcaption>
           </figure>
         </div>
       </div>
+      <div class="story-filament" aria-hidden="true"><span></span></div>
     </section>
 
     <!-- =======================================================
@@ -404,12 +482,19 @@
           </figure>
         </div>
 
-        <div class="araliya-basin-feature reveal">
-          <figure class="photo-card basin-card reveal" data-parallax="0.04">
+        <div class="awarakale-araliya-pair">
+          <figure class="photo-card reveal" data-parallax="0.05">
+            <div class="photo-frame glow-gold">
+              <img src="assets/photos/awarakale-chukus.jpg" alt="Chathumi standing quietly beneath an Araliya tree at Awara Kale with a white Araliya flower tucked behind her ear" loading="lazy" />
+            </div>
+            <figcaption class="hand-note">standing beneath the araliya tree — prettier than every light in the sky</figcaption>
+          </figure>
+
+          <figure class="photo-card offset-down reveal" data-parallax="-0.04">
             <div class="photo-frame glow-gold">
               <img src="assets/photos/awarakale-araliya-bowl.jpg" alt="Her hand with the Awara Kale wristband reaching over a stone basin filled with floating white Araliya blossoms" loading="lazy" />
             </div>
-            <figcaption class="hand-note">even at Awara Kale, a hundred white araliya blossoms found their way to your fingertips</figcaption>
+            <figcaption class="hand-note">a hundred white araliya blossoms floating right at your fingertips</figcaption>
           </figure>
         </div>
 
@@ -476,48 +561,56 @@
         </header>
 
         <p class="prose-center reveal">
-          You don’t just give gifts — you pour your whole heart into everything you touch. A hoodie covered in your kisses, my birthday cake, star-speckled flowers, and a stack of printed memories… I treasure every single one.
+          You don’t just give gifts — you pour your whole heart into everything you touch. A hoodie covered in your kisses, the black shirt you gifted me on my birthday, my birthday cake, star-speckled flowers, and a stack of printed memories… I treasure every single one.
         </p>
 
         <div class="hoodie-pair">
           <figure class="photo-card reveal" data-parallax="0.05">
             <div class="photo-frame">
-              <img src="assets/photos/hoodie-closeup.jpg" alt="Handmade grey hoodie covered in her red lipstick kisses" loading="lazy" />
+              <img src="assets/photos/hoodie-closeup.jpg" alt="Handmade grey hoodie covered in her red lipstick kisses" loading="lazy" decoding="async" />
             </div>
             <figcaption class="hand-note">hundreds of your kisses, made by hand just for me</figcaption>
           </figure>
 
           <figure class="photo-card offset-down reveal" data-parallax="-0.05">
             <div class="photo-frame">
-              <img src="assets/photos/hoodie-wearing.jpg" alt="Wearing the lipstick-kiss hoodie she made" loading="lazy" />
+              <img src="assets/photos/hoodie-wearing.jpg" alt="Wearing the lipstick-kiss hoodie she made" loading="lazy" decoding="async" />
             </div>
             <figcaption class="hand-note">wearing your love everywhere I go</figcaption>
           </figure>
         </div>
 
-        <div class="gifts-triptych">
+        <div class="gifts-grid">
           <figure class="photo-card reveal" data-parallax="0.04">
-            <div class="photo-frame">
-              <img src="assets/photos/birthday-cake.jpg" alt="Chocolate birthday cake written Happy Birthday Tutu" loading="lazy" />
+            <div class="photo-frame glow-gold">
+              <img src="assets/photos/birthday-black-shirt.jpg" alt="Wearing the black shirt Chathumi gifted on his birthday" loading="lazy" decoding="async" />
             </div>
-            <figcaption class="hand-note">“Happy Birthday Tutu...” — the sweetest birthday</figcaption>
+            <figcaption class="hand-note">the black shirt you gifted me on my birthday — my favorite thing to wear</figcaption>
           </figure>
 
           <figure class="photo-card reveal" data-parallax="-0.04">
             <div class="photo-frame">
-              <img src="assets/photos/flower-bouquet.jpg" alt="Purple and crimson flower bouquet decorated with tiny star sequins" loading="lazy" />
+              <img src="assets/photos/birthday-cake.jpg" alt="Chocolate birthday cake written Happy Birthday Tutu" loading="lazy" decoding="async" />
             </div>
-            <figcaption class="hand-note">flowers &amp; tiny stars you picked out for me</figcaption>
+            <figcaption class="hand-note">“Happy Birthday Tutu...” — the sweetest birthday</figcaption>
           </figure>
 
           <figure class="photo-card reveal" data-parallax="0.04">
             <div class="photo-frame">
-              <img src="assets/photos/photo-cards.jpg" alt="Printed Sujatha Diyani cards, birthday card, and couple photos" loading="lazy" />
+              <img src="assets/photos/flower-bouquet.jpg" alt="Purple and crimson flower bouquet decorated with tiny star sequins" loading="lazy" decoding="async" />
+            </div>
+            <figcaption class="hand-note">flowers &amp; tiny stars you picked out for me</figcaption>
+          </figure>
+
+          <figure class="photo-card reveal" data-parallax="-0.04">
+            <div class="photo-frame">
+              <img src="assets/photos/photo-cards.jpg" alt="Printed Sujatha Diyani cards, birthday card, and couple photos" loading="lazy" decoding="async" />
             </div>
             <figcaption class="hand-note">every card &amp; printed photo you ever handed me</figcaption>
           </figure>
         </div>
       </div>
+      <div class="story-filament" aria-hidden="true"><span></span></div>
     </section>
 
     <!-- =======================================================
@@ -585,13 +678,36 @@
             data-note="Every word on this page lives in my heart forever."
           >
             <div class="chit-thumb">
-              <img src="assets/photos/chit-birthday.jpg" alt="Handwritten birthday letter to Tutu with cute drawings" loading="lazy" />
+              <img src="assets/photos/chit-birthday.jpg" alt="Handwritten birthday letter to Tutu with cute drawings" loading="lazy" decoding="async" />
               <span class="chit-badge">Tap to unfold</span>
             </div>
             <span class="chit-caption">My favorite birthday letter ♡</span>
           </button>
+
+          <button
+            class="chit-card chit-card--featured reveal"
+            type="button"
+            data-src="assets/photos/chit-angel.jpg"
+            data-title="“I think God has heard my prayers and sent me a guardian angel… But I don’t know how long I will be with you like this…”"
+            data-note="Keep scrolling, Chukus — my answer to your last line is waiting right below ♡"
+          >
+            <div class="chit-thumb">
+              <img src="assets/photos/chit-angel.jpg" alt="Folded white handwritten note calling him her guardian angel with lipstick kisses" loading="lazy" decoding="async" />
+              <span class="chit-badge">Tap to unfold</span>
+            </div>
+            <span class="chit-caption">“Sent me a guardian angel… how long will I be with you?”</span>
+          </button>
+        </div>
+
+        <div class="angel-answer-bridge reveal">
+          <p class="prose-center">
+            On that folded paper, you once wrote:<br />
+            <em>“I don’t know how long I will be with you like this…”</em><br />
+            Keep scrolling, my love — here is my answer.
+          </p>
         </div>
       </div>
+      <div class="story-filament" aria-hidden="true"><span></span></div>
     </section>
 
     <!-- =======================================================
@@ -631,16 +747,9 @@
 
           <div class="promise-wrap">
             <button class="promise-btn" id="promiseBtn" type="button">
-              <span class="promise-heart" aria-hidden="true">♡</span>
+              <span class="promise-heart" aria-hidden="true">✦</span>
               <span id="promiseBtnText">Forever &amp; a day</span>
             </button>
-          </div>
-
-          <div class="postscript" id="postscript" aria-live="polite">
-            <p class="postscript-text">
-              Always yours — in every season, under every sky, for every tomorrow still waiting for us.
-            </p>
-            <p class="postscript-sign">Forever yours, Tutu ♥</p>
           </div>
         </div>
 
@@ -651,6 +760,189 @@
     </section>
 
   </main>
+
+  <!-- =========================================================
+       HIDDEN FINALE WORLD — DEEP SPACE MEMORY FLIGHT -> OUR FOREVER CLIFFSIDE WORLD
+       (Entered via seamless 35mm Velvet-Starlight Film Dissolve)
+       ========================================================= -->
+  <div class="secret-universe" id="secretUniverse" aria-hidden="true">
+
+      <!-- ACT I: 3D Z-AXIS COSMIC STAR-OCEAN MEMORY VOYAGE -->
+      <section class="cosmic-voyage" id="cosmicVoyage" data-theme="cosmic" aria-label="Cosmic ocean of memories">
+        <div class="cosmic-voyage-sticky">
+          <!-- Cinematic Narrative Voiceover Whispers Woven Through Space -->
+          <div class="cosmos-whisper" id="cosmosWhisper" aria-live="polite"></div>
+
+          <div class="cosmos-hud" id="cosmosHud">
+            <span>Every star in my universe is you · Scroll gently through space</span>
+          </div>
+
+          <!-- 3D Perspective Stage: All 19 of Her Solo Photos First -> Our 3 Couple Photos Finale -->
+          <div class="cosmos-stage-3d" id="cosmosStage3D">
+            <!-- 1–15: ALL HER SOLO PHOTOS FIRST -->
+            <figure class="cosmos-memory" data-x="-22" data-y="-5">
+              <div class="cosmos-photo"><img src="assets/photos/cosmos-9.jpg" alt="Chathumi smiling warmly on a cozy tropical sofa with a fresh drink" /></div>
+              <figcaption>that effortless smile that brightens my whole universe</figcaption>
+            </figure>
+
+            <figure class="cosmos-memory" data-x="22" data-y="5">
+              <div class="cosmos-photo"><img src="assets/photos/cosmos-1.jpg" alt="Chathumi smiling with dimples in the car" /></div>
+              <figcaption>those dimples that stop time every single time</figcaption>
+            </figure>
+
+            <figure class="cosmos-memory" data-x="-19" data-y="7">
+              <div class="cosmos-photo"><img src="assets/photos/cosmos-2.jpg" alt="Chathumi smiling by a train window with glasses on her head" /></div>
+              <figcaption>every journey feels brighter with your face in it</figcaption>
+            </figure>
+
+            <figure class="cosmos-memory" data-x="20" data-y="-6">
+              <div class="cosmos-photo"><img src="assets/photos/chukus-sunlit.jpg" alt="Golden sunlight across Chathumi's eyes" /></div>
+              <figcaption>golden sunlight in the eyes that read my heart</figcaption>
+            </figure>
+
+            <figure class="cosmos-memory" data-x="-21" data-y="-4">
+              <div class="cosmos-photo"><img src="assets/photos/cosmos-3.jpg" alt="Chathumi making an adorable close-up pout" /></div>
+              <figcaption>even your tiniest pout is my favorite sight</figcaption>
+            </figure>
+
+            <figure class="cosmos-memory" data-x="22" data-y="6">
+              <div class="cosmos-photo"><img src="assets/photos/cosmos-4.jpg" alt="Soft warm portrait of Chathumi smiling gently" /></div>
+              <figcaption>softer than starlight, warmer than home</figcaption>
+            </figure>
+
+            <figure class="cosmos-memory" data-x="-20" data-y="6">
+              <div class="cosmos-photo"><img src="assets/photos/cosmos-5.jpg" alt="Chathumi resting her chin on her hand with a playful expression" /></div>
+              <figcaption>every playful little face you make</figcaption>
+            </figure>
+
+            <figure class="cosmos-memory" data-x="21" data-y="-6">
+              <div class="cosmos-photo"><img src="assets/photos/cosmos-6.jpg" alt="Chathumi scrunching her nose playfully" /></div>
+              <figcaption>that adorable nose-scrunch I could watch forever</figcaption>
+            </figure>
+
+            <figure class="cosmos-memory" data-x="-22" data-y="-5">
+              <div class="cosmos-photo"><img src="assets/photos/cosmos-7.jpg" alt="Black and white mirror portrait of Chathumi in a white dress" /></div>
+              <figcaption>timeless in every light, in every shade</figcaption>
+            </figure>
+
+            <figure class="cosmos-memory" data-x="20" data-y="6">
+              <div class="cosmos-photo"><img src="assets/photos/cosmos-8.jpg" alt="Chathumi smiling sweetly outdoors at night in a white shirt" /></div>
+              <figcaption>making the darkest night glow just by smiling</figcaption>
+            </figure>
+
+            <figure class="cosmos-memory" data-x="-19" data-y="5">
+              <div class="cosmos-photo"><img src="assets/photos/chukus-portrait.jpg" alt="Chathumi smiling in a black off-shoulder top" /></div>
+              <figcaption>the prettiest eyes in any galaxy</figcaption>
+            </figure>
+
+            <figure class="cosmos-memory" data-x="21" data-y="-5">
+              <div class="cosmos-photo"><img src="assets/photos/night-walk.jpg" alt="Chathumi smiling under warm streetlamps in Jaffna" /></div>
+              <figcaption>even miles away on your Jaffna trip, I still felt you with me</figcaption>
+            </figure>
+
+            <figure class="cosmos-memory" data-x="-21" data-y="-4">
+              <div class="cosmos-photo"><img src="assets/photos/mirror-garden.jpg" alt="Chathumi reflected in a golden mirror under pink bougainvillea" /></div>
+              <figcaption>like a dream reflected in golden starlight</figcaption>
+            </figure>
+
+            <figure class="cosmos-memory" data-x="20" data-y="5">
+              <div class="cosmos-photo"><img src="assets/photos/chukus-dress.jpg" alt="Chathumi in her cream pleated dress on the warm-lit lawn" /></div>
+              <figcaption>graceful in every single step you take</figcaption>
+            </figure>
+
+            <figure class="cosmos-memory" data-x="-18" data-y="4">
+              <div class="cosmos-photo"><img src="assets/photos/awarakale-chukus.jpg" alt="Chathumi beneath the Araliya tree with a white blossom behind her ear" loading="lazy" decoding="async" /></div>
+              <figcaption>my araliya girl beneath the stars</figcaption>
+            </figure>
+
+            <figure class="cosmos-memory" data-x="21" data-y="-5">
+              <div class="cosmos-photo"><img src="assets/photos/cosmos-bus.jpg" alt="Chathumi smiling warmly by a bus window" loading="lazy" decoding="async" /></div>
+              <figcaption>every bus seat reminds me how lucky I was that day in Negombo</figcaption>
+            </figure>
+
+            <figure class="cosmos-memory" data-x="-20" data-y="6">
+              <div class="cosmos-photo"><img src="assets/photos/cosmos-sunglasses.jpg" alt="Chathumi wearing chic black sunglasses and a yellow top" loading="lazy" decoding="async" /></div>
+              <figcaption>effortlessly stunning in sunshine yellow</figcaption>
+            </figure>
+
+            <figure class="cosmos-memory" data-x="21" data-y="5">
+              <div class="cosmos-photo"><img src="assets/photos/cosmos-tumbler.jpg" alt="Chathumi holding her sparkly tumbler in the car" loading="lazy" decoding="async" /></div>
+              <figcaption>little everyday car rides I never want to end</figcaption>
+            </figure>
+
+            <figure class="cosmos-memory" data-x="-19" data-y="-4">
+              <div class="cosmos-photo"><img src="assets/photos/cosmos-olive-dress.jpg" alt="Chathumi in an olive green dress reflected in a mirror" loading="lazy" decoding="async" /></div>
+              <figcaption>breathtaking in every single mirror</figcaption>
+            </figure>
+
+            <!-- 20–22: OUR COUPLE PHOTOS TOGETHER AT THE END -->
+            <figure class="cosmos-memory cosmos-memory--couple" data-x="19" data-y="-4">
+              <div class="cosmos-photo"><img src="assets/photos/cinema-date.jpg" alt="Tutu and Chukus together watching Ramayana at the cinema" /></div>
+              <figcaption>watching Ramayana beside you — every star led straight to us</figcaption>
+            </figure>
+
+            <figure class="cosmos-memory cosmos-memory--couple" data-x="-18" data-y="-3">
+              <div class="cosmos-photo"><img src="assets/photos/carnival-night.jpg" alt="Tutu and Chukus smiling together under carnival lights" /></div>
+              <figcaption>side by side through every spinning light</figcaption>
+            </figure>
+
+            <figure class="cosmos-memory cosmos-memory--couple cosmos-memory--finale" data-x="0" data-y="0">
+              <div class="cosmos-photo"><img src="assets/photos/awarakale-selfie.jpg" alt="Tutu and Chukus smiling cheek-to-cheek under the fairy lights" /></div>
+              <figcaption>you &amp; me — at the very center of every universe ♥</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACT II: ZOOM INTO THE BLUE EARTH -> LAND ON OUR FOREVER CLIFFSIDE WORLD -> LETTER ON THAT IMAGE -->
+      <section class="earth-descent-track" id="earthDescentTrack" data-theme="cosmic" aria-label="Zooming into our Earth">
+        <div class="earth-descent-sticky">
+          <div class="earth-arrival-subtitle" id="earthArrivalSubtitle">
+            <span class="ornament">✦</span>
+            <h2 class="cosmic-headline">
+              You are my <em>whole world</em> —<br />
+              in the sky, in space, in the deepest ocean,<br />
+              <em>everywhere I go, I can feel you.</em>
+            </h2>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACT III: THE FINAL VOW APPEARING RIGHT ON OUR FOREVER WORLD PAINTING -->
+      <section class="cosmic-sanctuary" id="cosmicSanctuary" data-theme="cosmic" aria-label="My Queen vow">
+        <div class="earth-letter-wrap">
+          <div class="queen-letter reveal">
+            <p class="letter-salutation">My Chukus,</p>
+
+            <p class="letter-line">
+              I don’t know if I am worthy of someone as special as you, or not. Maybe I’m not a perfect storybook lover like <em>Ajana</em> in your favorite book — and honestly, sometimes I feel like nothing I have ever done is nearly enough for everything you mean to me.
+            </p>
+
+            <p class="letter-line">
+              All I know is that every single day, I am doing more than my best for you — to keep you smiling, to keep you happy, and to keep you safe.
+            </p>
+
+            <p class="letter-line">
+              Because you deserve all the happiness in this entire world, and all the respect a heart could ever give.
+            </p>
+
+            <p class="queen-crown">
+              You are my <em>Queen</em>.<br />
+              <span>I love you — forever and a day.</span>
+            </p>
+
+            <p class="postscript-sign">Always &amp; forever yours, Tutu ♥</p>
+
+            <div class="earth-replay-wrap">
+              <button class="replay-link cosmic-replay" id="cosmicReplayTop" type="button">
+                ↑ Return to the beginning of our story
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+  </div>
 
   <!-- Keepsake Lightbox Modal for Unfolding Chits -->
   <div class="chit-modal" id="chitModal" role="dialog" aria-modal="true" aria-hidden="true">
@@ -671,6 +963,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=19"></script>
 </body>
 </html>
